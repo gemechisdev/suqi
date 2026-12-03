@@ -1101,7 +1101,7 @@ fun OrderSubmittedScreen(
                                         clipboard.setPrimaryClip(ClipData.newPlainText("Order Ref", orderReference))
                                         viewModel.showToast(strings.common.copiedToast)
                                     },
-                                    modifier = Modifier.size(28.dp)
+                                    modifier = Modifier.size(48.dp)
                                 ) {
                                     Icon(LucideIcons.Copy, contentDescription = strings.common.copyLabel, tint = SuqiPrimary, modifier = Modifier.size(15.dp))
                                 }

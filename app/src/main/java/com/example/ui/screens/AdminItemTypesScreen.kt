@@ -523,10 +523,10 @@ private fun ItemTypeTemplateEditor(
                                 SuqiSectionCard(padding = 14.dp, modifier = Modifier.testTag("template_attr_${def.key}")) {
                                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                                         Column {
-                                            IconButton(onClick = { moveUp?.invoke() }, enabled = moveUp != null, modifier = Modifier.size(34.dp)) {
+                                            IconButton(onClick = { moveUp?.invoke() }, enabled = moveUp != null, modifier = Modifier.size(48.dp)) {
                                                 Icon(LucideIcons.ChevronUp, contentDescription = strings.common.moveUpDesc, tint = if (moveUp != null) colors.primaryText else colors.mutedText.copy(alpha = 0.3f), modifier = Modifier.size(16.dp))
                                             }
-                                            IconButton(onClick = { moveDown?.invoke() }, enabled = moveDown != null, modifier = Modifier.size(34.dp)) {
+                                            IconButton(onClick = { moveDown?.invoke() }, enabled = moveDown != null, modifier = Modifier.size(48.dp)) {
                                                 Icon(LucideIcons.ChevronDown, contentDescription = strings.common.moveDownDesc, tint = if (moveDown != null) colors.primaryText else colors.mutedText.copy(alpha = 0.3f), modifier = Modifier.size(16.dp))
                                             }
                                         }

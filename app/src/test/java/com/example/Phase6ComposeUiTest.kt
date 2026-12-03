@@ -475,4 +475,18 @@ class Phase6ComposeUiTest {
         // Filter applied: back on the Products tab with the chosen product visible.
         waitForCondition { composeRule.onAllNodesWithTag("storefront_collection_col:${col.id}").fetchSemanticsNodes().isEmpty() }
     }
+
+    @Test
+    fun adminReports_exportCsvAndPdfCreateShareableFiles() {
+        val vm = newAdminViewModel()
+        val dir = java.io.File(ApplicationProvider.getApplicationContext<Application>().cacheDir, "shared_reports")
+        show { AdminReportsExportsScreen(viewModel = vm) }
+
+        waitForTag("report_export_csv_btn")
+        composeRule.onNodeWithTag("report_export_csv_btn").performClick()
+        waitForCondition { dir.listFiles().orEmpty().count { it.name.endsWith(".csv") } > 0 }
+
+        composeRule.onNodeWithTag("report_export_pdf_btn").performClick()
+        waitForCondition { dir.listFiles().orEmpty().count { it.name.endsWith(".pdf") } > 0 }
+    }
 }

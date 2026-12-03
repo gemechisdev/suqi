@@ -236,7 +236,7 @@ fun AdminCategoriesScreen(
                                         IconButton(
                                             onClick = { moveUp?.invoke() },
                                             enabled = moveUp != null,
-                                            modifier = Modifier.size(36.dp)
+                                            modifier = Modifier.size(48.dp)
                                         ) {
                                             Icon(
                                                 imageVector = LucideIcons.ChevronUp,
@@ -248,7 +248,7 @@ fun AdminCategoriesScreen(
                                         IconButton(
                                             onClick = { moveDown?.invoke() },
                                             enabled = moveDown != null,
-                                            modifier = Modifier.size(36.dp)
+                                            modifier = Modifier.size(48.dp)
                                         ) {
                                             Icon(
                                                 imageVector = LucideIcons.ChevronDown,
@@ -815,7 +815,7 @@ fun AdminBannersScreen(
                                     IconButton(
                                         onClick = { moveUp?.invoke() },
                                         enabled = moveUp != null,
-                                        modifier = Modifier.size(40.dp)
+                                        modifier = Modifier.size(48.dp)
                                     ) {
                                         Icon(
                                             LucideIcons.ChevronUp,
@@ -826,7 +826,7 @@ fun AdminBannersScreen(
                                     IconButton(
                                         onClick = { moveDown?.invoke() },
                                         enabled = moveDown != null,
-                                        modifier = Modifier.size(40.dp)
+                                        modifier = Modifier.size(48.dp)
                                     ) {
                                         Icon(
                                             LucideIcons.ChevronDown,
@@ -940,7 +940,7 @@ fun AdminBannersScreen(
                                         IconButton(
                                             onClick = { moveUp?.invoke() },
                                             enabled = moveUp != null,
-                                            modifier = Modifier.size(36.dp)
+                                            modifier = Modifier.size(48.dp)
                                         ) {
                                             Icon(
                                                 LucideIcons.ChevronUp,
@@ -952,7 +952,7 @@ fun AdminBannersScreen(
                                         IconButton(
                                             onClick = { moveDown?.invoke() },
                                             enabled = moveDown != null,
-                                            modifier = Modifier.size(36.dp)
+                                            modifier = Modifier.size(48.dp)
                                         ) {
                                             Icon(
                                                 LucideIcons.ChevronDown,

@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import com.example.util.ReportExporter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -479,6 +482,7 @@ fun AdminReportsExportsScreen(
 
     var report by remember { mutableStateOf<AdminReportRowDto?>(null) }
     var isLoading by remember { mutableStateOf(false) }
+    val exportContext = androidx.compose.ui.platform.LocalContext.current
     var selectedReport by rememberSaveable { mutableStateOf("SALES") }
 
     fun runReport(kind: String) {
@@ -561,14 +565,38 @@ fun AdminReportsExportsScreen(
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         SuqiButton(
                                             text = p6.exportCsvBtn,
-                                            onClick = { viewModel.showToast("CSV export not yet wired") },
-                                            modifier = Modifier.heightIn(min = 48.dp),
+                                            onClick = {
+                                                val current = report
+                                                if (current == null || current.rows.isEmpty()) {
+                                                    viewModel.showToast(p6.exportEmptyToast)
+                                                } else {
+                                                    coroutineScope.launch {
+                                                        runCatching {
+                                                            val uri = withContext(Dispatchers.IO) { ReportExporter.writeCsv(exportContext, current) }
+                                                            ReportExporter.share(exportContext, uri, "text/csv", "Suqi " + current.label)
+                                                        }.onFailure { viewModel.showToast(p6.exportFailedToast) }
+                                                    }
+                                                }
+                                            },
+                                            modifier = Modifier.heightIn(min = 48.dp).testTag("report_export_csv_btn"),
                                             isPrimary = false
                                         )
                                         SuqiButton(
                                             text = p6.exportPdfBtn,
-                                            onClick = { viewModel.showToast("PDF export not yet wired") },
-                                            modifier = Modifier.heightIn(min = 48.dp),
+                                            onClick = {
+                                                val current = report
+                                                if (current == null || current.rows.isEmpty()) {
+                                                    viewModel.showToast(p6.exportEmptyToast)
+                                                } else {
+                                                    coroutineScope.launch {
+                                                        runCatching {
+                                                            val uri = withContext(Dispatchers.IO) { ReportExporter.writePdf(exportContext, current) }
+                                                            ReportExporter.share(exportContext, uri, "application/pdf", "Suqi " + current.label)
+                                                        }.onFailure { viewModel.showToast(p6.exportFailedToast) }
+                                                    }
+                                                }
+                                            },
+                                            modifier = Modifier.heightIn(min = 48.dp).testTag("report_export_pdf_btn"),
                                             isPrimary = false
                                         )
                                     }

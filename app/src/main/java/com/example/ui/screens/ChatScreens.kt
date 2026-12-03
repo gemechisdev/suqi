@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.material3.minimumInteractiveComponentSize
 import com.example.ui.i18n.placeLabel
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -449,7 +450,7 @@ fun ChatThreadScreen(
                                         LucideIcons.X,
                                         contentDescription = strings.common.removeLabel,
                                         tint = SuqiPrimary,
-                                        modifier = Modifier.size(14.dp).clickable {
+                                        modifier = Modifier.minimumInteractiveComponentSize().size(14.dp).clickable {
                                             pendingProductName = null
                                             pendingProductPrice = null
                                             pendingProductImage = null
@@ -480,7 +481,7 @@ fun ChatThreadScreen(
                                         LucideIcons.X,
                                         contentDescription = strings.common.removeLabel,
                                         tint = SuqiPrimary,
-                                        modifier = Modifier.size(14.dp).clickable {
+                                        modifier = Modifier.minimumInteractiveComponentSize().size(14.dp).clickable {
                                             pendingOrderRef = null
                                             pendingOrderStatus = null
                                             pendingOrderTotal = null
@@ -511,7 +512,7 @@ fun ChatThreadScreen(
                                         LucideIcons.X,
                                         contentDescription = strings.common.removeImageDesc,
                                         tint = colors.mutedText,
-                                        modifier = Modifier.size(16.dp).clickable { pendingPhotoUri = null }
+                                        modifier = Modifier.minimumInteractiveComponentSize().size(16.dp).clickable { pendingPhotoUri = null }
                                     )
                                 }
                             }
