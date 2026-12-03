@@ -1261,7 +1261,7 @@ fun SuqiSellerFloatingBottomNav(
                             ) {
                                 Icon(
                                     imageVector = icon,
-                                    contentDescription = label,
+                                    contentDescription = null,
                                     tint = tint,
                                     modifier = Modifier.size(21.dp)
                                 )

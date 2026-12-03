@@ -1024,13 +1024,13 @@ fun SuqiSwipeRow(
                     .padding(horizontal = 20.dp)
             ) {
                 if (direction == SwipeToDismissBoxValue.StartToEnd && onSwipeRightAction != null) {
-                    Icon(LucideIcons.CheckCheck, contentDescription = effectiveRightLabel, tint = SuqiSuccess, modifier = Modifier.size(20.dp))
+                    Icon(LucideIcons.CheckCheck, contentDescription = null, tint = SuqiSuccess, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(effectiveRightLabel, fontFamily = SuqiFontFamily, fontWeight = FontWeight.Bold, fontSize = 13.sp, color = SuqiSuccess)
                 } else if (direction == SwipeToDismissBoxValue.EndToStart && onSwipeLeftDelete != null) {
                     Text(strings.deleteLabel, fontFamily = SuqiFontFamily, fontWeight = FontWeight.Bold, fontSize = 13.sp, color = SuqiError)
                     Spacer(Modifier.width(6.dp))
-                    Icon(LucideIcons.Trash2, contentDescription = strings.deleteLabel, tint = SuqiError, modifier = Modifier.size(20.dp))
+                    Icon(LucideIcons.Trash2, contentDescription = null, tint = SuqiError, modifier = Modifier.size(20.dp))
                 }
             }
         },
@@ -1659,7 +1659,7 @@ fun SuqiQrCard(
                         .heightIn(min = 48.dp)
                         .testTag("qr_save_image_btn")
                 ) {
-                    Icon(LucideIcons.Download, contentDescription = strings.common.saveQrLabel, tint = colors.primaryText, modifier = Modifier.size(16.dp))
+                    Icon(LucideIcons.Download, contentDescription = null, tint = colors.primaryText, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(
                         text = strings.common.saveQrLabel,
@@ -1705,7 +1705,7 @@ fun SuqiQrCard(
                         .heightIn(min = 48.dp)
                         .testTag("qr_share_image_btn")
                 ) {
-                    Icon(LucideIcons.Share2, contentDescription = strings.shareProduct, tint = Color.White, modifier = Modifier.size(16.dp))
+                    Icon(LucideIcons.Share2, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(
                         text = strings.common.shareQrLabel,

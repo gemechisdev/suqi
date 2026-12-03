@@ -677,7 +677,7 @@ private fun FluidNavItem(
     ) {
         Icon(
             imageVector = icon,
-            contentDescription = label,
+            contentDescription = null,
             tint = tint,
             modifier = Modifier.size(22.dp)
         )
