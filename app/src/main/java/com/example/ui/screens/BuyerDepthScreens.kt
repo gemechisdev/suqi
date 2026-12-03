@@ -4,6 +4,18 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.Dp
+import coil.compose.AsyncImage
+import com.example.ui.theme.SuqiImageBackdrop
+import com.example.ui.theme.SuqiSuccess
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -399,7 +411,7 @@ fun BuyerCompareScreen(
         isOffline = isOffline,
         modifier = modifier
     ) { paddingValues ->
-        Box(
+        BoxWithConstraints(
             contentAlignment = Alignment.TopCenter,
             modifier = Modifier
                 .fillMaxSize()
@@ -415,26 +427,51 @@ fun BuyerCompareScreen(
                     )
                 }
             } else {
-                LazyColumn(
+                val gap = 10.dp
+                val sidePadding = 16.dp
+                val count = compared.size
+                // Equal columns that fill the width when they fit (2 on phones, up to 4 on tablets);
+                // otherwise a 150dp minimum with one shared horizontal scroll so every row stays aligned.
+                val usable = minOf(maxWidth, SuqiMaxContentWidth) - sidePadding * 2
+                val colWidth = maxOf(150.dp, (usable - gap * (count - 1)) / count)
+
+                val cheapest = compared.minOf { it.price }
+                val cheapestIdx = if (count > 1 && compared.any { it.price != cheapest }) {
+                    compared.indices.filter { compared[it].price == cheapest }.toSet()
+                } else emptySet()
+                val bestRating = compared.maxOf { it.rating }
+                val ratingIdx = if (count > 1 && bestRating > 0.0 && compared.any { it.rating != bestRating }) {
+                    compared.indices.filter { compared[it].rating == bestRating }.toSet()
+                } else emptySet()
+                val specLabels = compared
+                    .flatMap { product -> product.details.specifications.map { it.label } }
+                    .distinct()
+                    .take(8)
+
+                Column(
                     modifier = Modifier
                         .widthIn(max = SuqiMaxContentWidth)
-                        .fillMaxSize(),
-                    contentPadding = PaddingValues(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .padding(vertical = 16.dp)
                 ) {
-                    item {
+                    Column(
+                        modifier = Modifier
+                            .horizontalScroll(rememberScrollState())
+                            .padding(horizontal = sidePadding)
+                    ) {
+                        // Header cards: equal width and equal height.
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .horizontalScroll(rememberScrollState()),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            modifier = Modifier.height(IntrinsicSize.Max),
+                            horizontalArrangement = Arrangement.spacedBy(gap)
                         ) {
                             compared.forEach { product ->
                                 SuqiSectionCard(
-                                    padding = 14.dp,
+                                    padding = 10.dp,
                                     containerColor = colors.cardBackground,
                                     modifier = Modifier
-                                        .width(220.dp)
+                                        .width(colWidth)
+                                        .fillMaxHeight()
                                         .testTag("compare_card_${product.id}")
                                 ) {
                                     Row(
@@ -445,11 +482,11 @@ fun BuyerCompareScreen(
                                         Text(
                                             text = product.shopName,
                                             fontFamily = SuqiFontFamily,
-                                            fontSize = 11.sp,
+                                            fontSize = 12.sp,
                                             color = colors.secondaryText,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
-                                            modifier = Modifier.weight(1f)
+                                            modifier = Modifier.weight(1f).padding(start = 4.dp)
                                         )
                                         IconButton(
                                             onClick = { viewModel.removeCompareProduct(product.id) },
@@ -461,48 +498,71 @@ fun BuyerCompareScreen(
                                                 imageVector = LucideIcons.X,
                                                 contentDescription = p6.removeFromCompareLabel,
                                                 tint = colors.secondaryText,
-                                                modifier = Modifier.size(16.dp)
+                                                modifier = Modifier.size(18.dp)
                                             )
                                         }
                                     }
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .aspectRatio(1f)
+                                            .clip(RoundedCornerShape(12.dp))
+                                            .background(if (colors.isDark) colors.secondaryBackground else SuqiImageBackdrop)
+                                    ) {
+                                        AsyncImage(
+                                            model = product.primaryImageUrl,
+                                            contentDescription = product.localizedName(lang),
+                                            contentScale = ContentScale.Fit,
+                                            modifier = Modifier.fillMaxSize()
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.height(8.dp))
                                     Text(
                                         text = product.localizedName(lang),
                                         fontFamily = SuqiFontFamily,
                                         fontWeight = FontWeight.Bold,
-                                        fontSize = 15.sp,
+                                        fontSize = 14.sp,
                                         color = colors.primaryText,
+                                        minLines = 2,
                                         maxLines = 2,
                                         overflow = TextOverflow.Ellipsis
                                     )
-                                    Spacer(modifier = Modifier.height(6.dp))
-                                    Text(
-                                        text = formatEtb(product.price),
-                                        fontFamily = SuqiFontFamily,
-                                        fontWeight = FontWeight.ExtraBold,
-                                        fontSize = 16.sp,
-                                        color = SuqiPrimary
-                                    )
-                                    Spacer(modifier = Modifier.height(8.dp))
-                                    HorizontalDivider(color = colors.border)
-                                    Spacer(modifier = Modifier.height(8.dp))
-                                    CompareMetricRow(strings.customerReviews, "${product.rating} (${product.reviewCount})")
-                                    CompareMetricRow(strings.seller.stockLabel, "${product.stockQuantity}")
-                                    val specSummary = product.details.specifications.take(2)
-                                        .joinToString(" • ") { "${it.label}: ${product.details.displayValue(it)}" }
-                                    if (specSummary.isNotBlank()) {
-                                        CompareMetricRow(p6.compareSpecsLabel, specSummary)
-                                    }
-                                    Spacer(modifier = Modifier.height(10.dp))
-                                    SuqiButton(
-                                        text = strings.addToCart,
-                                        onClick = { viewModel.quickAddToCart(product) },
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .heightIn(min = 48.dp)
-                                            .testTag("compare_add_cart_${product.id}"),
-                                        isPrimary = false
-                                    )
                                 }
+                            }
+                        }
+
+                        CompareTableRow(p6.comparePriceLabel, compared.map { formatEtb(it.price) }, colWidth, gap, cheapestIdx, emphasize = true)
+                        CompareTableRow(
+                            p6.compareRatingLabel,
+                            compared.map { "${"%.1f".format(it.rating)} (${it.reviewCount})" },
+                            colWidth, gap, ratingIdx
+                        )
+                        CompareTableRow(p6.compareShopLabel, compared.map { it.shopName }, colWidth, gap)
+                        CompareTableRow(strings.seller.stockLabel, compared.map { "${it.stockQuantity}" }, colWidth, gap)
+                        specLabels.forEach { label ->
+                            CompareTableRow(
+                                label,
+                                compared.map { product ->
+                                    product.details.specifications.firstOrNull { it.label == label }
+                                        ?.let { product.details.displayValue(it) }
+                                        ?.takeIf { it.isNotBlank() } ?: "\u2014"
+                                },
+                                colWidth, gap
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                            compared.forEach { product ->
+                                SuqiButton(
+                                    text = strings.addToCart,
+                                    onClick = { viewModel.quickAddToCart(product) },
+                                    modifier = Modifier
+                                        .width(colWidth)
+                                        .heightIn(min = 48.dp)
+                                        .testTag("compare_add_cart_${product.id}"),
+                                    isPrimary = false
+                                )
                             }
                         }
                     }
@@ -512,33 +572,50 @@ fun BuyerCompareScreen(
     }
 }
 
+/** One aligned row of the comparison table: a caption, then one equal-width, equal-height cell per product. */
 @Composable
-private fun CompareMetricRow(label: String, value: String) {
+private fun CompareTableRow(
+    label: String,
+    values: List<String>,
+    colWidth: Dp,
+    gap: Dp,
+    highlight: Set<Int> = emptySet(),
+    emphasize: Boolean = false
+) {
     val colors = LocalSuqiColors.current
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 3.dp),
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
+    Column(modifier = Modifier.padding(top = 14.dp)) {
         Text(
             text = label,
             fontFamily = SuqiFontFamily,
-            fontSize = 11.sp,
-            color = colors.secondaryText,
-            modifier = Modifier.weight(0.42f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        Text(
-            text = value,
-            fontFamily = SuqiFontFamily,
             fontWeight = FontWeight.SemiBold,
-            fontSize = 11.sp,
-            color = colors.primaryText,
-            modifier = Modifier.weight(0.58f),
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
+            fontSize = 12.sp,
+            color = colors.secondaryText,
+            modifier = Modifier.padding(bottom = 6.dp)
         )
+        Row(
+            modifier = Modifier.height(IntrinsicSize.Min),
+            horizontalArrangement = Arrangement.spacedBy(gap)
+        ) {
+            values.forEachIndexed { index, value ->
+                val isBest = index in highlight
+                Box(
+                    contentAlignment = Alignment.CenterStart,
+                    modifier = Modifier
+                        .width(colWidth)
+                        .fillMaxHeight()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (isBest) SuqiSuccess.copy(alpha = 0.14f) else colors.secondaryBackground)
+                        .padding(horizontal = 12.dp, vertical = 10.dp)
+                ) {
+                    Text(
+                        text = value,
+                        fontFamily = SuqiFontFamily,
+                        fontWeight = if (emphasize || isBest) FontWeight.ExtraBold else FontWeight.SemiBold,
+                        fontSize = if (emphasize) 15.sp else 13.sp,
+                        color = if (isBest) SuqiSuccess else colors.primaryText
+                    )
+                }
+            }
+        }
     }
 }
