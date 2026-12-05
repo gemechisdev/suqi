@@ -433,12 +433,17 @@ fun AdminBroadcastScreen(
     var selectedTab by rememberSaveable { mutableStateOf("COMPOSE") }
     var broadcasts by remember { mutableStateOf(viewModel.cachedAdminBroadcasts) }
     var shops by remember { mutableStateOf<List<ShopDto>>(emptyList()) }
+    var cityOptions by remember { mutableStateOf<List<String>>(emptyList()) }
 
     var title by remember { mutableStateOf("") }
     var body by remember { mutableStateOf("") }
     var audienceKey by remember { mutableStateOf("ALL") }
     var selectedShopId by remember { mutableStateOf("shop_techhub") }
-    var selectedCity by remember { mutableStateOf("Addis Ababa") }
+    var selectedCity by remember { mutableStateOf("") }
+    LaunchedEffect(Unit) {
+        cityOptions = viewModel.repository.getCityNames()
+        if (selectedCity.isBlank()) selectedCity = cityOptions.firstOrNull().orEmpty()
+    }
     var imageUrl by remember { mutableStateOf("") }
     var destinationType by remember { mutableStateOf("NONE") }
     var targetId by remember { mutableStateOf("") }
@@ -556,7 +561,7 @@ fun AdminBroadcastScreen(
                                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                                             modifier = Modifier.horizontalScroll(rememberScrollState())
                                         ) {
-                                            listOf("Addis Ababa", "Adama", "Hawassa", "Bahir Dar").forEach { city ->
+                                            cityOptions.forEach { city ->
                                                 FilterChip(
                                                     selected = selectedCity == city,
                                                     onClick = { selectedCity = city },

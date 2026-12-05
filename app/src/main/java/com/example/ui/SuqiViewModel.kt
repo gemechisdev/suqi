@@ -320,6 +320,7 @@ class SuqiViewModel(application: Application) : AndroidViewModel(application) {
     var cachedHomeCategories: List<CategoryDto> = emptyList()
     var cachedHomeBanners: List<PromoBannerDto> = emptyList()
     var cachedAdminSettings: AdminSettingsDto? = null
+    var cachedUiOptions: com.example.data.model.UiOptionsDto? = null
     val cachedCategoryProducts: MutableMap<String, List<ProductDto>> = mutableMapOf()
     var cachedAllProducts: List<ProductDto> = emptyList()
     var cachedAllShops: List<ShopDto> = emptyList()

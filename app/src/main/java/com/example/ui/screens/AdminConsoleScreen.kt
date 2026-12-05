@@ -927,6 +927,7 @@ fun AdminConsoleScreen(
 
     if (showBroadcastSheet) {
         AdminBroadcastSheet(
+            audienceCodes = rememberUiOptions(viewModel).broadcastAudiences,
             onDismiss = { showBroadcastSheet = false },
             onSend = { title, body, audience ->
                 coroutineScope.launch {
@@ -1155,6 +1156,7 @@ private fun AdminQuickToolTile(
 @Composable
 private fun AdminBroadcastSheet(
     onDismiss: () -> Unit,
+    audienceCodes: List<String>,
     onSend: (title: String, body: String, audience: String) -> Unit
 ) {
     val colors = LocalSuqiColors.current
@@ -1163,11 +1165,14 @@ private fun AdminBroadcastSheet(
     var body by remember { mutableStateOf("") }
     var audience by remember { mutableStateOf("ALL") }
 
-    val audiences = listOf(
-        "ALL" to strings.adminGov.audienceAll,
-        "SELLERS" to strings.shopsTab,
-        "BUYERS" to strings.adminGov.newUsersLabel
-    )
+    val audiences = audienceCodes.map { code ->
+        code to when (code) {
+            "ALL" -> strings.adminGov.audienceAll
+            "SELLERS" -> strings.shopsTab
+            "BUYERS" -> strings.adminGov.newUsersLabel
+            else -> codeFallbackLabel(code)
+        }
+    }
 
     SuqiBottomSheet(onDismissRequest = onDismiss, title = strings.admin.broadcastTitle) {
         Column(

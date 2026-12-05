@@ -1628,7 +1628,12 @@ object SeedData {
         if (db.locationAreaDao().getAll().isEmpty()) {
             db.locationAreaDao().upsert(LocationAreaEntity("loc_addis", "Addis Ababa", "", "REGION", true, true, 1))
             db.locationAreaDao().upsert(LocationAreaEntity("loc_oromia", "Oromia", "", "REGION", true, false, 2))
+            db.locationAreaDao().upsert(LocationAreaEntity("loc_sidama", "Sidama", "", "REGION", true, false, 3))
+            db.locationAreaDao().upsert(LocationAreaEntity("loc_amhara", "Amhara", "", "REGION", true, false, 4))
             db.locationAreaDao().upsert(LocationAreaEntity("loc_addis_city", "Addis Ababa", "loc_addis", "CITY", true, true, 1))
+            db.locationAreaDao().upsert(LocationAreaEntity("loc_adama", "Adama", "loc_oromia", "CITY", true, false, 2))
+            db.locationAreaDao().upsert(LocationAreaEntity("loc_hawassa", "Hawassa", "loc_sidama", "CITY", true, false, 3))
+            db.locationAreaDao().upsert(LocationAreaEntity("loc_bahirdar", "Bahir Dar", "loc_amhara", "CITY", true, false, 4))
             db.locationAreaDao().upsert(LocationAreaEntity("loc_bole", "Bole", "loc_addis_city", "SUB_CITY", true, true, 1))
             db.locationAreaDao().upsert(LocationAreaEntity("loc_kirkos", "Kirkos", "loc_addis_city", "SUB_CITY", true, false, 2))
         }

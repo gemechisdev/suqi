@@ -809,6 +809,7 @@ fun SellerStaffAccountsScreen(
     var editingStaff by remember { mutableStateOf<ShopStaffDto?>(null) }
     var name by remember { mutableStateOf("") }
     var phone by remember { mutableStateOf("") }
+    val uiOptions = rememberUiOptions(viewModel)
     var role by remember { mutableStateOf("ORDERS") }
     val owner by viewModel.currentUser.collectAsState()
 
@@ -996,11 +997,14 @@ fun SellerStaffAccountsScreen(
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 SuqiFilterChips(
-                    items = listOf(
-                        "MANAGER" to p6.roleManager,
-                        "ORDERS" to p6.roleOrdersOnly,
-                        "CATALOG" to p6.roleCatalogOnly
-                    ),
+                    items = uiOptions.shopStaffRoles.map { code ->
+                        code to when (code) {
+                            "MANAGER" -> p6.roleManager
+                            "ORDERS" -> p6.roleOrdersOnly
+                            "CATALOG" -> p6.roleCatalogOnly
+                            else -> codeFallbackLabel(code)
+                        }
+                    },
                     selectedKey = role,
                     onSelect = { role = it },
                     testTagPrefix = "staff_role"

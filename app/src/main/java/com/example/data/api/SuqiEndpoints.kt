@@ -18,6 +18,8 @@ object SuqiEndpoints {
     const val SHOP_DETAILS = "shops/{id}"
     const val SHOP_FOLLOW = "shops/{id}/follow"
     const val CATEGORIES = "categories"
+    const val SEARCH_POPULAR = "search/popular"
+    const val CONFIG_UI_OPTIONS = "config/ui-options"
 
     // Cart
     const val CART = "cart"

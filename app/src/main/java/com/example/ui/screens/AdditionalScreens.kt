@@ -656,11 +656,15 @@ fun AdminSignInScreen(
     var isSubmitting by remember { mutableStateOf(false) }
     var errorMsg by remember { mutableStateOf<String?>(null) }
 
-    val tiers = listOf(
-        "OWNER" to strings.adminOps.ownerRoleLabel,
-        "ADMIN" to strings.adminOps.adminRoleLabel,
-        "DEVELOPER" to strings.adminOps.developerRoleLabel
-    )
+    val uiOptions = rememberUiOptions(viewModel)
+    val tiers = uiOptions.adminTiers.map { code ->
+        code to when (code) {
+            "OWNER" -> strings.adminOps.ownerRoleLabel
+            "ADMIN" -> strings.adminOps.adminRoleLabel
+            "DEVELOPER" -> strings.adminOps.developerRoleLabel
+            else -> codeFallbackLabel(code)
+        }
+    }
 
     SuqiScreen(
         title = strings.admin.staffSignInTitle,

@@ -4035,6 +4035,29 @@ class BuiltinSqliteBackend(private val db: SuqiDatabase) : SuqiApiService {
         ApiResponse(success = true, data = entity.toDto())
     }
 
+    override suspend fun getPopularSearches(limit: Int): ApiResponse<List<String>> = withContext(Dispatchers.IO) {
+        db.ensureSeeded()
+        val n = limit.coerceIn(1, 20)
+        // Popularity = most-reviewed active products (reviewCount, then rating); the product name is the search term.
+        val terms = db.productDao().getAllProducts()
+            .filter { it.status == "ACTIVE" }
+            .sortedWith(compareByDescending<ProductEntity> { it.reviewCount }.thenByDescending { it.rating })
+            .map { it.name.trim() }
+            .filter { it.isNotBlank() }
+            .distinctBy { it.lowercase() }
+            .take(n)
+        ApiResponse(success = true, data = terms)
+    }
+
+    override suspend fun getUiOptions(): ApiResponse<UiOptionsDto> = withContext(Dispatchers.IO) {
+        db.ensureSeeded()
+        val base = UiOptionsDto()
+        val persistedGroups = db.itemTypeDao().getAllItemTypes().map { it.groupName.trim() }.filter { it.isNotBlank() }
+        val groups = (base.itemTypeGroups.filter { it != "Other" } + persistedGroups + "Other").distinct()
+        val switchGroups = (base.platformSwitchGroups + db.platformSwitchDao().getAll().map { it.groupName }).distinct()
+        ApiResponse(success = true, data = base.copy(itemTypeGroups = groups, platformSwitchGroups = switchGroups))
+    }
+
     override suspend fun getPlatformSwitches(): ApiResponse<List<PlatformSwitchDto>> = withContext(Dispatchers.IO) {
         db.ensureSeeded()
         ApiResponse(success = true, data = db.platformSwitchDao().getAll().map { it.toDto() })

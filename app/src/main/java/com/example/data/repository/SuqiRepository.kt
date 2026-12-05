@@ -446,6 +446,15 @@ class SuqiRepository private constructor(context: Context) {
     suspend fun deletePaymentProvider(id: String) = api.deletePaymentProvider(id)
     suspend fun getContentEntries() = api.getContentEntries()
     suspend fun saveContentEntry(entry: ContentEntryDto) = api.saveContentEntry(entry)
+    suspend fun getPopularSearches(limit: Int = 8) = api.getPopularSearches(limit)
+    suspend fun getUiOptions() = api.getUiOptions()
+    /** Enabled cities from admin/locations, in server order (used by broadcast city targeting). */
+    suspend fun getCityNames(): List<String> =
+        api.getLocationAreas().data.orEmpty()
+            .filter { it.level == "CITY" && it.isEnabled }
+            .sortedBy { it.sortOrder }
+            .map { it.name }
+            .distinct()
     suspend fun getPlatformSwitches() = api.getPlatformSwitches()
     suspend fun savePlatformSwitch(id: String, enabled: Boolean, numericValue: Double = 0.0) =
         api.savePlatformSwitch(buildMap { put("id", id); put("isEnabled", enabled); put("numericValue", numericValue) })

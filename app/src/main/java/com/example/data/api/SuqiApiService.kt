@@ -492,6 +492,12 @@ interface SuqiApiService {
     @POST(SuqiEndpoints.ADMIN_CONTENT)
     suspend fun saveContentEntry(@Body entry: ContentEntryDto): ApiResponse<ContentEntryDto>
 
+    @GET(SuqiEndpoints.SEARCH_POPULAR)
+    suspend fun getPopularSearches(@Query("limit") limit: Int = 8): ApiResponse<List<String>>
+
+    @GET(SuqiEndpoints.CONFIG_UI_OPTIONS)
+    suspend fun getUiOptions(): ApiResponse<UiOptionsDto>
+
     @GET(SuqiEndpoints.ADMIN_PLATFORM_SWITCHES)
     suspend fun getPlatformSwitches(): ApiResponse<List<PlatformSwitchDto>>
 

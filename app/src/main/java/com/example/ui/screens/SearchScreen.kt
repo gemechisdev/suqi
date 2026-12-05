@@ -84,22 +84,13 @@ fun SearchScreen(
     val searchPrefs = remember { context.getSharedPreferences("suqi_search_prefs", android.content.Context.MODE_PRIVATE) }
     val recentSearches = remember {
         mutableStateListOf<String>().apply {
-            val initialized = searchPrefs.getBoolean("recent_initialized", false)
-            if (!initialized && com.example.data.api.BackendConfig.DemoMode) {
-                val defaults = listOf("laptop", "t-shirt", "nike", "headphones", "sofa")
-                addAll(defaults)
-                searchPrefs.edit()
-                    .putBoolean("recent_initialized", true)
-                    .putString("recent_json", org.json.JSONArray(defaults).toString())
-                    .apply()
-            } else {
-                val raw = searchPrefs.getString("recent_json", "[]") ?: "[]"
-                val arr = runCatching { org.json.JSONArray(raw) }.getOrNull()
-                if (arr != null) {
-                    for (i in 0 until arr.length()) {
-                        val term = arr.optString(i).trim()
-                        if (term.isNotBlank()) add(term)
-                    }
+            // Recent searches are only what this user actually searched; no seeded defaults.
+            val raw = searchPrefs.getString("recent_json", "[]") ?: "[]"
+            val arr = runCatching { org.json.JSONArray(raw) }.getOrNull()
+            if (arr != null) {
+                for (i in 0 until arr.length()) {
+                    val term = arr.optString(i).trim()
+                    if (term.isNotBlank()) add(term)
                 }
             }
         }
@@ -110,9 +101,10 @@ fun SearchScreen(
             .putString("recent_json", org.json.JSONArray(recentSearches.toList()).toString())
             .apply()
     }
-    val popularSearches = listOf("HP Core i5", "Samsung Galaxy", "Wireless Earbuds", "Sneakers", "Coffee Set")
+    var popularSearches by remember { mutableStateOf<List<String>>(emptyList()) }
 
     LaunchedEffect(Unit) {
+        viewModel.repository.getPopularSearches().data?.let { popularSearches = it }
         viewModel.repository.getProducts().data?.let {
             allProducts = it
             viewModel.cachedAllProducts = it
@@ -364,7 +356,7 @@ fun SearchScreen(
                         }
                     }
 
-                    item {
+                    if (popularSearches.isNotEmpty()) item {
                         SuqiSectionCard {
                             Text(strings.popularSearches, fontFamily = SuqiFontFamily, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = colors.primaryText)
                             Spacer(modifier = Modifier.height(10.dp))

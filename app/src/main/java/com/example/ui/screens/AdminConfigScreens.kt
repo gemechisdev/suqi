@@ -823,13 +823,18 @@ fun AdminPlatformSwitchesScreen(
 
     LaunchedEffect(Unit) { loadSwitches() }
 
-    val groups = listOf(
-        "COMMERCE" to p6.groupCommerce,
-        "MEDIA" to p6.groupMedia,
-        "CATALOG" to p6.groupCatalog,
-        "MONETIZATION" to p6.groupMonetization,
-        "EXPERIENCE" to p6.groupExperience
-    )
+    val uiOptions = rememberUiOptions(viewModel)
+    // Server-defined group order, plus any group present on a switch but missing from the list.
+    val groups = (uiOptions.platformSwitchGroups + switches.map { it.groupName }).distinct().map { code ->
+        code to when (code) {
+            "COMMERCE" -> p6.groupCommerce
+            "MEDIA" -> p6.groupMedia
+            "CATALOG" -> p6.groupCatalog
+            "MONETIZATION" -> p6.groupMonetization
+            "EXPERIENCE" -> p6.groupExperience
+            else -> codeFallbackLabel(code)
+        }
+    }
 
     SuqiScreen(
         title = strings.admin.platformSwitchesTitle,

@@ -139,9 +139,12 @@ fun AdminItemTypesScreen(
     }
 
     if (editingType != null || isCreatingNew) {
+        val uiOptions = rememberUiOptions(viewModel)
         ItemTypeTemplateEditor(
             initial = editingType,
             categories = categories,
+            emojiOptions = uiOptions.itemTypeEmojis,
+            groupOptions = uiOptions.itemTypeGroups,
             defaultSortOrder = itemTypes.size,
             onBack = {
                 editingType = null
@@ -285,6 +288,8 @@ fun AdminItemTypesScreen(
 private fun ItemTypeTemplateEditor(
     initial: ItemTypeDto?,
     categories: List<CategoryDto>,
+    emojiOptions: List<String>,
+    groupOptions: List<String>,
     defaultSortOrder: Int,
     onBack: () -> Unit,
     onSave: (ItemTypeDto) -> Unit,
@@ -332,9 +337,6 @@ private fun ItemTypeTemplateEditor(
             }
         }
     }
-
-    val emojiOptions = listOf("💻", "📱", "👗", "👕", "👟", "🛋️", "💄", "☕", "🚗", "📚", "🎨", "🎁", "⚽", "🍼", "🛠️", "🔌", "🎧", "✨")
-    val groupOptions = listOf("Electronics", "Fashion", "Home & Living", "Beauty & Care", "Groceries & Food", "Sports & Outdoors", "Automotive", "Other")
 
     SuqiScreen(
         title = if (initial == null) strings.adminGov.newItemTypeBtn else initial.label,

@@ -836,6 +836,21 @@ data class PlatformSwitchDto(
     val sortOrder: Int = 0
 )
 
+/**
+ * Server-driven option lists that used to be hard-coded in screens. Values are stable codes
+ * (the UI maps codes to localized labels). The defaults here are only the offline/legacy-server
+ * fallback; a real server returns its own lists from GET config/ui-options.
+ */
+@JsonClass(generateAdapter = true)
+data class UiOptionsDto(
+    val itemTypeEmojis: List<String> = listOf("💻", "📱", "👗", "👕", "👟", "🛋️", "💄", "☕", "🚗", "📚", "🎨", "🎁", "⚽", "🍼", "🛠️", "🔌", "🎧", "✨"),
+    val itemTypeGroups: List<String> = listOf("Electronics", "Fashion", "Home & Living", "Beauty & Care", "Groceries & Food", "Sports & Outdoors", "Automotive", "Other"),
+    val adminTiers: List<String> = listOf("OWNER", "ADMIN", "DEVELOPER"),
+    val shopStaffRoles: List<String> = listOf("MANAGER", "ORDERS", "CATALOG"),
+    val broadcastAudiences: List<String> = listOf("ALL", "SELLERS", "BUYERS"),
+    val platformSwitchGroups: List<String> = listOf("COMMERCE", "MEDIA", "CATALOG", "MONETIZATION", "EXPERIENCE")
+)
+
 @JsonClass(generateAdapter = true)
 data class AdminPlatformConfigDto(
     val locations: List<LocationAreaDto> = emptyList(),

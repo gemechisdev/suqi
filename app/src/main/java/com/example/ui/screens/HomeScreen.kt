@@ -119,23 +119,27 @@ fun HomeScreen(
         showLocationSheet = false
     }
 
-    val fallbackBanners = remember(strings) {
-        listOf(
-            PromoBanner(
-                id = "1",
-                badge = strings.checkout.hotDealBadge,
-                badgeIcon = LucideIcons.Flame,
-                title = strings.checkout.upTo50OffTitle,
-                highlight = "50%",
-                subtitle = strings.checkout.onSelectedItemsSub,
-                buttonText = strings.checkout.shopNowCta,
-                imageUrl = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",
-                targetCategory = "cat_electronics",
-                targetName = strings.checkout.electronicsLabel,
-                destinationType = "CATEGORY",
-                targetId = "cat_electronics"
+    // Fallback shown only while no live banners exist: built from the first live category that has an
+    // image, so no category id or image URL is hardcoded here. Empty list => carousel renders nothing.
+    val fallbackBanners = remember(strings, categories) {
+        categories.firstOrNull { it.imageUrl.isNotBlank() }?.let { cat ->
+            listOf(
+                PromoBanner(
+                    id = "fallback_${cat.id}",
+                    badge = strings.checkout.hotDealBadge,
+                    badgeIcon = LucideIcons.Flame,
+                    title = strings.checkout.upTo50OffTitle,
+                    highlight = "50%",
+                    subtitle = strings.checkout.onSelectedItemsSub,
+                    buttonText = strings.checkout.shopNowCta,
+                    imageUrl = cat.imageUrl,
+                    targetCategory = cat.id,
+                    targetName = cat.name,
+                    destinationType = "CATEGORY",
+                    targetId = cat.id
+                )
             )
-        )
+        } ?: emptyList()
     }
     val banners = if (liveBanners.isNotEmpty()) liveBanners else fallbackBanners
 
