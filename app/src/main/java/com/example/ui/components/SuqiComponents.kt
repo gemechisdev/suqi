@@ -48,7 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.example.R
+import et.suqi.app.R
 import com.example.data.model.ProductDto
 import com.example.ui.theme.*
 import java.text.NumberFormat
