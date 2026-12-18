@@ -20,6 +20,35 @@ android {
     versionName = "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+    // Set in ~/.gradle/gradle.properties or with -P. None of these are secrets.
+    val telegramId = providers.gradleProperty("suqi.telegramClientId").getOrElse("")
+    buildConfigField("String", "TELEGRAM_CLIENT_ID", "\"$telegramId\"")
+    buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${providers.gradleProperty("suqi.googleWebClientId").getOrElse("")}\"")
+    manifestPlaceholders["telegramLoginHost"] = "app$telegramId-login.tg.dev"
+    manifestPlaceholders["cleartext"] = "false"
+  }
+
+  flavorDimensions += "env"
+  productFlavors {
+    fun com.android.build.api.dsl.ApplicationProductFlavor.backend(builtin: Boolean, url: String) {
+      buildConfigField("boolean", "USE_BUILTIN_BACKEND", "$builtin")
+      buildConfigField("boolean", "DEMO_MODE", "$builtin")
+      buildConfigField("String", "API_BASE_URL", "\"$url\"")
+    }
+    create("dev") {
+      dimension = "env"
+      isDefault = true
+      backend(true, "https://api.suqi.et/v1/")
+    }
+    create("staging") {
+      dimension = "env"
+      backend(false, providers.gradleProperty("suqi.stagingUrl").getOrElse("https://staging-api.suqi.et/v1/"))
+    }
+    create("prod") {
+      dimension = "env"
+      backend(false, "https://api.suqi.et/v1/")
+    }
   }
 
   // Do not remove or modify these signingConfigs. They are necessary for building, installing,
@@ -120,9 +149,6 @@ dependencies {
   // Uncomment ALL FOUR of the following dependencies together to use Firebase Auth and Google
   // Sign-In via Credential Manager:
   // implementation(libs.firebase.auth)
-  // implementation(libs.androidx.credentials)
-  // implementation(libs.androidx.credentials.play.services)
-  // implementation(libs.googleid)
   implementation(libs.firebase.appcheck.recaptcha)
   implementation(libs.firebase.appcheck.debug)
   implementation(libs.kotlinx.coroutines.android)
@@ -133,6 +159,11 @@ dependencies {
   // implementation(libs.play.services.location)
   implementation(libs.retrofit)
   implementation(libs.zxing.core)
+  implementation(libs.androidx.browser)
+  implementation(libs.androidx.credentials)
+  implementation(libs.androidx.credentials.play.services)
+  implementation(libs.googleid)
+  implementation(libs.firebase.messaging)
   testImplementation(libs.androidx.compose.ui.test.junit4)
   testImplementation(libs.androidx.core)
   testImplementation(libs.androidx.junit)

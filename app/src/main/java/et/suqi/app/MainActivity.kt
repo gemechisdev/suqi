@@ -49,9 +49,15 @@ class MainActivity : ComponentActivity() {
 
     private val viewModel: SuqiViewModel by viewModels()
 
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        intent.data?.let(viewModel::onDeepLink)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (savedInstanceState == null) intent?.data?.let(viewModel::onDeepLink)
         setContent {
             val isDarkPref by viewModel.isDarkMode.collectAsState()
             val selectedLang by viewModel.selectedLanguage.collectAsState()
@@ -267,7 +273,9 @@ fun SuqiAppRoot(
                         )
                         is ScreenDestination.Account -> AccountHubScreen(viewModel = viewModel)
                         is ScreenDestination.ProfileEdit -> ProfileEditScreen(viewModel = viewModel)
-                        is ScreenDestination.Auth -> AuthScreen(viewModel = viewModel)
+                        is ScreenDestination.Auth ->
+                            if (et.suqi.app.data.api.BackendConfig.useBuiltinSqliteBackend) AuthScreen(viewModel = viewModel)
+                            else RemoteAuthScreen(viewModel = viewModel)
                         is ScreenDestination.Onboarding -> OnboardingScreen(viewModel = viewModel)
                         is ScreenDestination.BecomeSeller -> BecomeSellerScreen(viewModel = viewModel)
 

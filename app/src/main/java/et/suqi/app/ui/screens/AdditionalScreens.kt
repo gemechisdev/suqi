@@ -653,6 +653,7 @@ fun AdminSignInScreen(
     }
     var pin by remember { mutableStateOf("") }
     var showPin by remember { mutableStateOf(false) }
+    var totp by remember { mutableStateOf("") }
     var isSubmitting by remember { mutableStateOf(false) }
     var errorMsg by remember { mutableStateOf<String?>(null) }
 
@@ -802,6 +803,18 @@ fun AdminSignInScreen(
                         Text(errorMsg!!, fontFamily = SuqiFontFamily, fontSize = 12.sp, color = SuqiError)
                     }
 
+                    if (!et.suqi.app.data.api.BackendConfig.useBuiltinSqliteBackend) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        SuqiTextField(
+                            value = totp,
+                            onValueChange = { totp = it.filter(Char::isDigit).take(6) },
+                            label = "Authenticator code *",
+                            placeholder = "123456",
+                            leadingIcon = LucideIcons.Lock,
+                            testTag = "admin_totp_input"
+                        )
+                    }
+
                     Spacer(modifier = Modifier.height(12.dp))
 
                     SuqiSwitchRow(
@@ -830,7 +843,7 @@ fun AdminSignInScreen(
                             }
                             isSubmitting = true
                             coroutineScope.launch {
-                                val res = viewModel.repository.adminSignIn(identifier.trim(), pin.trim(), selectedTier)
+                                val res = viewModel.repository.adminSignIn(identifier.trim(), pin.trim(), selectedTier, totp)
                                 isSubmitting = false
                                 if (res.success) {
                                     if (rememberDevice) {
@@ -1295,7 +1308,7 @@ fun AdminDevToolsScreen(
 
     fun applyEnvironment(selectedEnv: String, urlText: String) {
         env = selectedEnv
-        BackendConfig.useBuiltinSqliteBackend = (selectedEnv == "Builtin")
+        BackendConfig.useBuiltinSqliteBackend = et.suqi.app.BuildConfig.DEBUG && (selectedEnv == "Builtin")
         BackendConfig.customBaseUrl = urlText.trim()
         envStatus = viewModel.repository.currentResolvedBaseUrl()
         viewModel.showToast(envStatus)

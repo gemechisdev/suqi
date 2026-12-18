@@ -13,12 +13,18 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import okhttp3.OkHttpClient
+import et.suqi.app.BuildConfig
+import et.suqi.app.data.api.Network
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 
 class SuqiRepository private constructor(context: Context) {
+
+    private val appContext = context.applicationContext
+    val auth by lazy { AuthRepository(appContext) { refreshCartCount() } }
+
+    suspend fun registerPushToken(token: String) = auth.pushToken(token)
 
     private val db = SuqiDatabase.getInstance(context)
     private val builtinBackend: SuqiApiService = BuiltinSqliteBackend(db)
@@ -48,10 +54,11 @@ class SuqiRepository private constructor(context: Context) {
                 val logging = HttpLoggingInterceptor().apply {
                     level = HttpLoggingInterceptor.Level.BASIC
                 }
-                val client = OkHttpClient.Builder()
-                    .addInterceptor(DevDiagnosticsLog.diagnosticsInterceptor)
-                    .addInterceptor(logging)
-                    .build()
+                val client = if (BuildConfig.DEBUG) {
+                    Network.client(appContext, DevDiagnosticsLog.diagnosticsInterceptor, logging)
+                } else {
+                    Network.client(appContext)
+                }
                 Retrofit.Builder()
                     .baseUrl(targetUrl)
                     .client(client)
@@ -145,7 +152,11 @@ class SuqiRepository private constructor(context: Context) {
         }
 
     // User & Auth
-    suspend fun getCurrentUser(): ApiResponse<UserDto> = api.getCurrentUser()
+    suspend fun getCurrentUser(): ApiResponse<UserDto> {
+        // A fresh install has no session yet: every cart/order call on the server needs one.
+        if (!BackendConfig.useBuiltinSqliteBackend && Network.tokens(appContext).get() == null) api.loginAsGuest()
+        return api.getCurrentUser()
+    }
     suspend fun loginWithTelegram(name: String, phone: String): ApiResponse<UserDto> {
         val res = api.loginWithTelegram(mapOf("name" to name, "phone" to phone))
         refreshCartCount()
@@ -166,8 +177,9 @@ class SuqiRepository private constructor(context: Context) {
         refreshCartCount()
         return res
     }
-    suspend fun adminSignIn(identifier: String, pin: String, tier: String = "OWNER"): ApiResponse<UserDto> {
-        val res = api.adminSignIn(mapOf("identifier" to identifier, "pin" to pin, "tier" to tier))
+    suspend fun adminSignIn(identifier: String, pin: String, tier: String = "OWNER", totp: String = ""): ApiResponse<UserDto> {
+        // The server expects password + TOTP; the builtin dev backend keeps the PIN.
+        val res = api.adminSignIn(mapOf("identifier" to identifier, "pin" to pin, "password" to pin, "totp" to totp, "tier" to tier))
         refreshCartCount()
         return res
     }

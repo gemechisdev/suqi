@@ -439,6 +439,7 @@ class SuqiViewModel(application: Application) : AndroidViewModel(application) {
 
     suspend fun signOut(destination: ScreenDestination = ScreenDestination.Home) {
         ++sessionRefreshGeneration
+        repository.auth.logout()
         repository.loginAsGuest()
         clearUserCaches()
         _currentUser.value = null
@@ -734,5 +735,42 @@ class SuqiViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         refreshSession()
+        viewModelScope.launch {
+            et.suqi.app.data.api.Network.events.collect { (code, message) ->
+                showToast(message)
+                if (code == "SESSION_LOST" || code == "SUSPENDED") {
+                    clearUserCaches()
+                    refreshSession()
+                }
+            }
+        }
+    }
+
+    /** Common tail of every server sign-in. */
+    fun finishSignIn(res: et.suqi.app.data.model.ApiResponse<et.suqi.app.data.model.UserDto>) {
+        if (res.success) {
+            refreshSession()
+            popToRoot(ScreenDestination.Home)
+        } else {
+            showToast(res.message ?: "Sign-in failed")
+        }
+    }
+
+    /** Telegram login callback and suqi://staff-invite/{code}. */
+    fun onDeepLink(uri: android.net.Uri) {
+        if (et.suqi.app.data.api.BackendConfig.useBuiltinSqliteBackend) return
+        viewModelScope.launch {
+            if (et.suqi.app.data.auth.TelegramAuth.isCallback(uri)) {
+                finishSignIn(repository.auth.telegram(uri))
+            } else if (uri.scheme == "suqi" && uri.host == "staff-invite") {
+                val res = repository.auth.redeemInvite(uri.lastPathSegment.orEmpty())
+                if (res.success) {
+                    finishSignIn(res)
+                } else {
+                    showToast(res.message.orEmpty())
+                    if (_currentUser.value?.role != "CUSTOMER") navigate(ScreenDestination.Auth)
+                }
+            }
+        }
     }
 }
