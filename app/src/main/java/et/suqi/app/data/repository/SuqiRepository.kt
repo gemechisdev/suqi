@@ -240,6 +240,31 @@ class SuqiRepository private constructor(context: Context) {
         return res
     }
     suspend fun getOrders() = api.getOrders()
+
+    private fun <T> ApiResponse<List<T>>.single() = Page(data.orEmpty(), false, success, message)
+
+    /** Page 1 is also the first load; the dev backend returns everything at once. */
+    suspend fun getOrdersPage(page: Int): Page<OrderDto> =
+        if (BackendConfig.useBuiltinSqliteBackend) api.getOrders().single() else auth.ordersPage(page)
+
+    suspend fun getNotificationsPage(page: Int): Page<NotificationDto> =
+        if (BackendConfig.useBuiltinSqliteBackend) api.getNotifications().single() else auth.notificationsPage(page)
+
+    suspend fun getProductsPage(
+        page: Int,
+        categoryId: String? = null,
+        subCategory: String? = null,
+        query: String? = null,
+        shopId: String? = null,
+        inStockOnly: Boolean = false,
+        sortBy: String = "POPULAR"
+    ): Page<ProductDto> =
+        if (BackendConfig.useBuiltinSqliteBackend) api.getProducts(query, categoryId, subCategory, shopId, inStockOnly, sortBy).single()
+        else auth.productsPage(page, categoryId, subCategory, query, shopId, inStockOnly, sortBy)
+
+    suspend fun openDispute(orderId: String, reason: String): ApiResponse<OrderDto> =
+        if (BackendConfig.useBuiltinSqliteBackend) ApiResponse(success = false, message = "Disputes need the live server.")
+        else auth.openDispute(orderId, reason)
     suspend fun getOrderDetails(orderId: String) = api.getOrderDetails(orderId)
     suspend fun resubmitPayment(orderId: String, payload: Map<String, String>) = api.resubmitPayment(orderId, payload)
     suspend fun cancelOrder(orderId: String) = api.cancelOrder(orderId)

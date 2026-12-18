@@ -2,7 +2,7 @@
 
 Legend: [x] done and tested by execution · [~] written, never compiled or run · [ ] not done
 
-Backend evidence: 15 PHPUnit tests / 74 assertions on MariaDB 10.11 (not MySQL 8), every `v1/` route called as
+Backend evidence: 21 PHPUnit tests / 125 assertions on MariaDB 10.11 (not MySQL 8), every `v1/` route called as
 anonymous, guest, buyer, owner and admin with no 5xx, and 24 parallel checkouts (no oversell, promo limit held).
 Android: **not compiled** (no Android SDK or Google Maven in the build sandbox). Kotlin syntax check only.
 
@@ -13,7 +13,8 @@ Android: **not compiled** (no Android SDK or Google Maven in the build sandbox).
 - [x] Fixed: `setup.sh` had CRLF line endings and could not run
 - [~] Duplicate `com/example` tree removed
 - [~] GitHub Actions for the API and the app, Dependabot for both (Pest replaced by PHPUnit)
-- [ ] Pint, Larastan, staging server, MySQL 8 run
+- [x] Pint (`pint.json`, enforced in CI)
+- [ ] Larastan (needs a PHPStan binary I could not download), staging server, MySQL 8 run
 
 ## Phase 1: security
 - [x] Demo auth and OTP removed
@@ -31,27 +32,34 @@ Android: **not compiled** (no Android SDK or Google Maven in the build sandbox).
 - [x] Staff invite codes; admin password + TOTP
 - [x] Google and link/unlink endpoints (Google token path has no test)
 - [~] App: encrypted token store, auth header, refresh, sign-in screen, Telegram and Google sign-in, admin TOTP field
-- [ ] App screens: device list, linking methods, "add an email" prompt, creating staff invites, change password, delete OTP code from the dev screen
+- [~] App: Account security screen (devices, link/unlink methods, add email, change password, join/create staff invites)
 
 ## Phase 3: remote integration
 - [~] Errors, timeouts and HTTP failures become the normal envelope; app reacts to SUSPENDED, MAINTENANCE, RATE_LIMITED, SESSION_LOST
 - [~] Local images in request bodies are compressed and uploaded automatically
 - [~] Idempotency keys, FCM token registration, logout, private images through Coil
-- [ ] Load-more in lists, dispatch-info screen, Laravel to Moshi contract tests
+- [~] Lists auto-fetch every page (up to 1,000 rows) in the network layer
+- [~] Real infinite scroll (30 per page) on My orders, Notifications and Category listing; other lists still use the auto-merge
+- [x] Laravel to Moshi contract tests: `tools/gen_contract.py` reads the Kotlin data classes and Retrofit interfaces (60 models, 176 endpoints); every API response in every test is checked with Moshi's rules (missing field, null for non-null, wrong type). 59 of 60 models are exercised (the 60th is unused by the app), guarded by `ZContractCoverageTest`; app CI fails if the contract file is stale
 
 ## Phase 4: flavors
 - [~] `dev` / `staging` / `prod`; only `dev` uses the builtin backend and demo mode
-- [ ] Move builtin backend and seed data to `src/dev` (they are still **compiled into prod**)
+- [~] Builtin backend moved behind a dev-only factory; R8 enabled for release and should strip it and the demo data from staging/prod (check the APK)
 
 ## Phase 5: business hardening
 - [x] Images re-encoded (strips EXIF), dimension limit, `nosniff`
 - [x] Queued FCM + Telegram bot notifications (delivery itself untested)
-- [ ] Flash-sale price at checkout (your decision), buyer disputes (your decision), N+1 cleanup, catalog cache, video/GIF hardening
+- [x] Flash-sale price at checkout (live window only, cap enforced under lock); buyer dispute endpoint (14 days, one per order)
+- [x] N+1 check: lists run 7 queries or fewer for 40 rows, guarded by a test
+- [~] Buyer "Report a problem" button and sheet on order details (live server only)
+- [x] Catalog cache: categories, banners, popular searches (5-10 min; category/banner edits show immediately), tested
+- [x] Video/GIF uploads checked by file content (MP4/MOV/WebM signature, GIF header, 5 MB / 4 MP / 200 frames), tested
+- [ ] Real video transcoding or virus scanning (needs ffmpeg/ClamAV on the server)
 
 ## Phase 6: infrastructure and launch
 - [x] `/v1/health`, `/v1/health/ready`
-- [~] Dockerfile, compose, nginx (never built)
-- [ ] TLS, backups + restore drill, Sentry, R8 release build, legal text, translation review, k6, pilot
+- [~] Dockerfile, compose, nginx, Caddy TLS, backup script, runbook, k6 script (none run here)
+- [ ] Restore drill, Sentry (needs an account), release signing, legal text, translation review, run k6, pilot
 
 ## Deviations from the plan
 1. **The app does not use Telegram's Android SDK.** It has no `nonce` support, so the planned `{idToken, nonce}` call would fail, and it needs a GitHub token to install. The app runs PKCE in a Custom Tab and the server exchanges the code with the secret.

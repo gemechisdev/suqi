@@ -1,0 +1,4465 @@
+{
+ "endpoints": [
+  {
+   "method": "GET",
+   "name": "nonce",
+   "path": "auth/nonce",
+   "returns": "String"
+  },
+  {
+   "method": "POST",
+   "name": "telegram",
+   "path": "auth/telegram",
+   "returns": "UserDto"
+  },
+  {
+   "method": "POST",
+   "name": "google",
+   "path": "auth/google",
+   "returns": "UserDto"
+  },
+  {
+   "method": "POST",
+   "name": "register",
+   "path": "auth/register",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "verifyEmail",
+   "path": "auth/email/verify",
+   "returns": "UserDto"
+  },
+  {
+   "method": "POST",
+   "name": "resendCode",
+   "path": "auth/email/resend",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "login",
+   "path": "auth/login",
+   "returns": "UserDto"
+  },
+  {
+   "method": "POST",
+   "name": "forgotPassword",
+   "path": "auth/forgot-password",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "resetPassword",
+   "path": "auth/reset-password",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "logout",
+   "path": "auth/logout",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "redeemInvite",
+   "path": "staff/redeem",
+   "returns": "UserDto"
+  },
+  {
+   "method": "GET",
+   "name": "methods",
+   "path": "auth/methods",
+   "returns": "List<String>"
+  },
+  {
+   "method": "GET",
+   "name": "sessions",
+   "path": "auth/sessions",
+   "returns": "List<SessionDto>"
+  },
+  {
+   "method": "DELETE",
+   "name": "revokeSession",
+   "path": "auth/sessions/{id}",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "logoutAll",
+   "path": "auth/logout-all",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "changePassword",
+   "path": "auth/password",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "link",
+   "path": "auth/link/{provider}",
+   "returns": "Boolean"
+  },
+  {
+   "method": "DELETE",
+   "name": "unlink",
+   "path": "auth/link/{provider}",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "createStaffInvite",
+   "path": "seller/staff/invites",
+   "returns": "StaffInviteDto"
+  },
+  {
+   "method": "POST",
+   "name": "pushToken",
+   "path": "devices/push-token",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "orders",
+   "path": "orders",
+   "returns": "List<OrderDto>"
+  },
+  {
+   "method": "GET",
+   "name": "notifications",
+   "path": "notifications",
+   "returns": "List<NotificationDto>"
+  },
+  {
+   "method": "GET",
+   "name": "products",
+   "path": "products",
+   "returns": "List<ProductDto>"
+  },
+  {
+   "method": "POST",
+   "name": "dispute",
+   "path": "orders/{id}/dispute",
+   "returns": "OrderDto"
+  },
+  {
+   "method": "POST",
+   "name": "loginWithPhoneOtp",
+   "path": "auth/phone",
+   "returns": "UserDto"
+  },
+  {
+   "method": "POST",
+   "name": "loginAsGuest",
+   "path": "auth/guest",
+   "returns": "UserDto"
+  },
+  {
+   "method": "POST",
+   "name": "adminSignIn",
+   "path": "auth/admin",
+   "returns": "UserDto"
+  },
+  {
+   "method": "PUT",
+   "name": "updateUserProfile",
+   "path": "auth/profile",
+   "returns": "UserDto"
+  },
+  {
+   "method": "DELETE",
+   "name": "deleteAccount",
+   "path": "auth/account",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getCurrentUser",
+   "path": "auth/me",
+   "returns": "UserDto"
+  },
+  {
+   "method": "POST",
+   "name": "upgradeToSeller",
+   "path": "auth/upgrade-seller",
+   "returns": "ShopDto"
+  },
+  {
+   "method": "GET",
+   "name": "getProductDetails",
+   "path": "products/{id}",
+   "returns": "ProductDto"
+  },
+  {
+   "method": "POST",
+   "name": "toggleWishlist",
+   "path": "products/{id}/wishlist",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getProductQuestions",
+   "path": "products/{id}/questions",
+   "returns": "List<ProductQuestionDto>"
+  },
+  {
+   "method": "POST",
+   "name": "submitProductQuestion",
+   "path": "products/{id}/questions",
+   "returns": "ProductQuestionDto"
+  },
+  {
+   "method": "POST",
+   "name": "answerProductQuestion",
+   "path": "products/{id}/questions/{questionId}/answer",
+   "returns": "ProductQuestionDto"
+  },
+  {
+   "method": "GET",
+   "name": "getShops",
+   "path": "shops",
+   "returns": "List<ShopDto>"
+  },
+  {
+   "method": "GET",
+   "name": "getShopDetails",
+   "path": "shops/{id}",
+   "returns": "ShopDto"
+  },
+  {
+   "method": "POST",
+   "name": "toggleFollowShop",
+   "path": "shops/{id}/follow",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getCategories",
+   "path": "categories",
+   "returns": "List<CategoryDto>"
+  },
+  {
+   "method": "GET",
+   "name": "getPromoBanners",
+   "path": "banners",
+   "returns": "List<PromoBannerDto>"
+  },
+  {
+   "method": "GET",
+   "name": "getCartItems",
+   "path": "cart",
+   "returns": "List<CartItemDto>"
+  },
+  {
+   "method": "POST",
+   "name": "addToCart",
+   "path": "cart",
+   "returns": "CartItemDto"
+  },
+  {
+   "method": "PUT",
+   "name": "updateCartQuantity",
+   "path": "cart/{itemId}",
+   "returns": "Boolean"
+  },
+  {
+   "method": "DELETE",
+   "name": "removeCartItem",
+   "path": "cart/{itemId}",
+   "returns": "Boolean"
+  },
+  {
+   "method": "DELETE",
+   "name": "clearCart",
+   "path": "cart/clear",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "submitOrder",
+   "path": "orders",
+   "returns": "OrderDto"
+  },
+  {
+   "method": "GET",
+   "name": "getOrderDetails",
+   "path": "orders/{orderId}",
+   "returns": "OrderDto"
+  },
+  {
+   "method": "POST",
+   "name": "resubmitPayment",
+   "path": "orders/{orderId}/resubmit-payment",
+   "returns": "OrderDto"
+  },
+  {
+   "method": "POST",
+   "name": "cancelOrder",
+   "path": "orders/{orderId}/cancel",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getSellerDashboard",
+   "path": "seller/dashboard",
+   "returns": "Map<String, Any>"
+  },
+  {
+   "method": "GET",
+   "name": "getSellerProducts",
+   "path": "seller/products",
+   "returns": "List<ProductDto>"
+  },
+  {
+   "method": "POST",
+   "name": "createProduct",
+   "path": "seller/products",
+   "returns": "ProductDto"
+  },
+  {
+   "method": "PUT",
+   "name": "updateProduct",
+   "path": "seller/products/update",
+   "returns": "ProductDto"
+  },
+  {
+   "method": "PUT",
+   "name": "updateProductStatus",
+   "path": "seller/products",
+   "returns": "Boolean"
+  },
+  {
+   "method": "PUT",
+   "name": "updateProductStock",
+   "path": "seller/products/{id}/stock",
+   "returns": "ProductDto"
+  },
+  {
+   "method": "POST",
+   "name": "bulkUpdateProducts",
+   "path": "seller/products/bulk",
+   "returns": "Int"
+  },
+  {
+   "method": "POST",
+   "name": "duplicateProduct",
+   "path": "seller/products/{id}/duplicate",
+   "returns": "ProductDto"
+  },
+  {
+   "method": "DELETE",
+   "name": "deleteProduct",
+   "path": "seller/products",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getSellerOrders",
+   "path": "seller/orders",
+   "returns": "List<OrderDto>"
+  },
+  {
+   "method": "PUT",
+   "name": "updateSellerOrderStatus",
+   "path": "seller/orders/{orderId}/status",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getSellerVerificationQueue",
+   "path": "seller/verification-queue",
+   "returns": "List<OrderDto>"
+  },
+  {
+   "method": "POST",
+   "name": "verifyPayment",
+   "path": "seller/orders/{orderId}/verify-payment",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "rejectPayment",
+   "path": "seller/orders/{orderId}/reject-payment",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getShopPaymentMethods",
+   "path": "seller/payment-methods",
+   "returns": "List<ShopPaymentMethodDto>"
+  },
+  {
+   "method": "POST",
+   "name": "saveShopPaymentMethod",
+   "path": "seller/payment-methods",
+   "returns": "Boolean"
+  },
+  {
+   "method": "DELETE",
+   "name": "deleteShopPaymentMethod",
+   "path": "seller/payment-methods",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getShopDeliveryOptions",
+   "path": "seller/delivery-options",
+   "returns": "List<ShopDeliveryOptionDto>"
+  },
+  {
+   "method": "POST",
+   "name": "saveShopDeliveryOption",
+   "path": "seller/delivery-options",
+   "returns": "Boolean"
+  },
+  {
+   "method": "DELETE",
+   "name": "deleteShopDeliveryOption",
+   "path": "seller/delivery-options",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getShopPromotions",
+   "path": "seller/promotions",
+   "returns": "List<PromoCodeDto>"
+  },
+  {
+   "method": "POST",
+   "name": "createPromoCode",
+   "path": "seller/promotions",
+   "returns": "Boolean"
+  },
+  {
+   "method": "DELETE",
+   "name": "deletePromoCode",
+   "path": "seller/promotions",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "submitSellerVerification",
+   "path": "seller/verification",
+   "returns": "Boolean"
+  },
+  {
+   "method": "PUT",
+   "name": "updateShopSettings",
+   "path": "seller/shop-settings",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getChatConversations",
+   "path": "chat/conversations",
+   "returns": "List<ChatMessageDto>"
+  },
+  {
+   "method": "GET",
+   "name": "getChatMessages",
+   "path": "chat/{shopId}/messages",
+   "returns": "List<ChatMessageDto>"
+  },
+  {
+   "method": "POST",
+   "name": "sendChatMessage",
+   "path": "chat/{shopId}/messages",
+   "returns": "ChatMessageDto"
+  },
+  {
+   "method": "PUT",
+   "name": "markChatConversationRead",
+   "path": "chat/{shopId}/read",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getReviews",
+   "path": "reviews",
+   "returns": "List<ReviewDto>"
+  },
+  {
+   "method": "POST",
+   "name": "submitReview",
+   "path": "reviews",
+   "returns": "ReviewDto"
+  },
+  {
+   "method": "PUT",
+   "name": "markNotificationRead",
+   "path": "notifications",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "markAllNotificationsRead",
+   "path": "notifications",
+   "returns": "Boolean"
+  },
+  {
+   "method": "DELETE",
+   "name": "deleteNotification",
+   "path": "notifications",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getSavedAddresses",
+   "path": "addresses",
+   "returns": "List<SavedAddressDto>"
+  },
+  {
+   "method": "POST",
+   "name": "saveAddress",
+   "path": "addresses",
+   "returns": "SavedAddressDto"
+  },
+  {
+   "method": "DELETE",
+   "name": "deleteSavedAddress",
+   "path": "addresses",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "submitSupportTicket",
+   "path": "support/tickets",
+   "returns": "SupportTicketDto"
+  },
+  {
+   "method": "GET",
+   "name": "getSupportTickets",
+   "path": "support/tickets",
+   "returns": "List<SupportTicketDto>"
+  },
+  {
+   "method": "GET",
+   "name": "getAdminSettings",
+   "path": "admin/settings",
+   "returns": "AdminSettingsDto"
+  },
+  {
+   "method": "PUT",
+   "name": "updateFeatureToggle",
+   "path": "admin/features",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getAdminSellerVerificationQueue",
+   "path": "admin/sellers",
+   "returns": "List<ShopDto>"
+  },
+  {
+   "method": "POST",
+   "name": "adminVerifySellerDecision",
+   "path": "admin/sellers/{shopId}/decision",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "saveCategory",
+   "path": "admin/categories",
+   "returns": "CategoryDto"
+  },
+  {
+   "method": "PUT",
+   "name": "reorderCategories",
+   "path": "admin/categories/reorder",
+   "returns": "Boolean"
+  },
+  {
+   "method": "DELETE",
+   "name": "deleteCategory",
+   "path": "admin/categories",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "savePromoBanner",
+   "path": "banners",
+   "returns": "PromoBannerDto"
+  },
+  {
+   "method": "PUT",
+   "name": "reorderPromoBanners",
+   "path": "banners/reorder",
+   "returns": "Boolean"
+  },
+  {
+   "method": "DELETE",
+   "name": "deletePromoBanner",
+   "path": "banners",
+   "returns": "Boolean"
+  },
+  {
+   "method": "PUT",
+   "name": "updateHomeSectionsConfig",
+   "path": "admin/home-sections",
+   "returns": "AdminSettingsDto"
+  },
+  {
+   "method": "GET",
+   "name": "getItemTypes",
+   "path": "admin/item-types",
+   "returns": "List<ItemTypeDto>"
+  },
+  {
+   "method": "POST",
+   "name": "saveItemType",
+   "path": "admin/item-types",
+   "returns": "ItemTypeDto"
+  },
+  {
+   "method": "DELETE",
+   "name": "deleteItemType",
+   "path": "admin/item-types",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getOwnerDashboardMetrics",
+   "path": "admin/owner-metrics",
+   "returns": "OwnerDashboardMetricsDto"
+  },
+  {
+   "method": "POST",
+   "name": "resolveSupportTicket",
+   "path": "support/tickets/{id}/resolve",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "sendAdminBroadcast",
+   "path": "admin/broadcast",
+   "returns": "Int"
+  },
+  {
+   "method": "GET",
+   "name": "getFlaggedReviews",
+   "path": "admin/moderation",
+   "returns": "List<FlaggedReviewDto>"
+  },
+  {
+   "method": "POST",
+   "name": "reportOrModerateReview",
+   "path": "admin/moderation",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getSubscriptionPlans",
+   "path": "subscription-plans",
+   "returns": "List<SubscriptionPlanDto>"
+  },
+  {
+   "method": "POST",
+   "name": "saveSubscriptionPlan",
+   "path": "subscription-plans",
+   "returns": "SubscriptionPlanDto"
+  },
+  {
+   "method": "DELETE",
+   "name": "deleteSubscriptionPlan",
+   "path": "subscription-plans",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getBuyerReturns",
+   "path": "returns",
+   "returns": "List<ReturnRequestDto>"
+  },
+  {
+   "method": "GET",
+   "name": "getSellerReturns",
+   "path": "seller/returns",
+   "returns": "List<ReturnRequestDto>"
+  },
+  {
+   "method": "GET",
+   "name": "getReturnDetails",
+   "path": "returns/{id}",
+   "returns": "ReturnRequestDto"
+  },
+  {
+   "method": "POST",
+   "name": "submitReturnRequest",
+   "path": "returns",
+   "returns": "ReturnRequestDto"
+  },
+  {
+   "method": "POST",
+   "name": "decideReturnRequest",
+   "path": "returns/{id}/decision",
+   "returns": "ReturnRequestDto"
+  },
+  {
+   "method": "GET",
+   "name": "getSellerEarningsSummary",
+   "path": "seller/earnings",
+   "returns": "SellerEarningsSummaryDto"
+  },
+  {
+   "method": "PUT",
+   "name": "saveShopPayoutAccount",
+   "path": "seller/payout-account",
+   "returns": "PayoutAccountDto"
+  },
+  {
+   "method": "POST",
+   "name": "requestSellerPayout",
+   "path": "seller/payouts",
+   "returns": "PayoutRequestDto"
+  },
+  {
+   "method": "GET",
+   "name": "getAdminFinanceOverview",
+   "path": "admin/finance",
+   "returns": "AdminFinanceOverviewDto"
+  },
+  {
+   "method": "POST",
+   "name": "saveCommissionConfig",
+   "path": "admin/finance/commissions",
+   "returns": "CommissionRuleDto"
+  },
+  {
+   "method": "POST",
+   "name": "decidePayoutRequest",
+   "path": "admin/finance/payouts/{id}/decision",
+   "returns": "PayoutRequestDto"
+  },
+  {
+   "method": "PUT",
+   "name": "updatePilotConfig",
+   "path": "admin/pilot",
+   "returns": "AdminSettingsDto"
+  },
+  {
+   "method": "GET",
+   "name": "getSubscriptionUpgrades",
+   "path": "subscriptions/upgrades",
+   "returns": "List<SubscriptionUpgradeDto>"
+  },
+  {
+   "method": "POST",
+   "name": "submitSubscriptionUpgrade",
+   "path": "subscriptions/upgrades",
+   "returns": "SubscriptionUpgradeDto"
+  },
+  {
+   "method": "POST",
+   "name": "decideSubscriptionUpgrade",
+   "path": "subscriptions/upgrades/{id}/decision",
+   "returns": "SubscriptionUpgradeDto"
+  },
+  {
+   "method": "POST",
+   "name": "cancelShopSubscription",
+   "path": "seller/subscription/cancel",
+   "returns": "Boolean"
+  },
+  {
+   "method": "POST",
+   "name": "validatePromoCode",
+   "path": "promotions/validate",
+   "returns": "PromoCodeDto"
+  },
+  {
+   "method": "GET",
+   "name": "getFlashSales",
+   "path": "flash-sales",
+   "returns": "List<FlashSaleDto>"
+  },
+  {
+   "method": "POST",
+   "name": "saveFlashSale",
+   "path": "flash-sales",
+   "returns": "FlashSaleDto"
+  },
+  {
+   "method": "DELETE",
+   "name": "deleteFlashSale",
+   "path": "flash-sales",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getSellerAnalytics",
+   "path": "seller/analytics",
+   "returns": "SellerAnalyticsDto"
+  },
+  {
+   "method": "POST",
+   "name": "toggleReviewHelpful",
+   "path": "reviews/{id}/helpful",
+   "returns": "ReviewDto"
+  },
+  {
+   "method": "POST",
+   "name": "replyToReview",
+   "path": "reviews/{id}/reply",
+   "returns": "ReviewDto"
+  },
+  {
+   "method": "POST",
+   "name": "bulkModerateReviews",
+   "path": "admin/moderation/bulk",
+   "returns": "Int"
+  },
+  {
+   "method": "GET",
+   "name": "getTicketMessages",
+   "path": "support/tickets/{id}/messages",
+   "returns": "List<SupportTicketMessageDto>"
+  },
+  {
+   "method": "POST",
+   "name": "sendTicketMessage",
+   "path": "support/tickets/{id}/messages",
+   "returns": "SupportTicketMessageDto"
+  },
+  {
+   "method": "PUT",
+   "name": "updateSupportTicket",
+   "path": "support/tickets/{id}",
+   "returns": "SupportTicketDto"
+  },
+  {
+   "method": "GET",
+   "name": "getAdminBroadcasts",
+   "path": "admin/broadcast",
+   "returns": "List<AdminBroadcastDto>"
+  },
+  {
+   "method": "GET",
+   "name": "getAdminUsers",
+   "path": "admin/users",
+   "returns": "List<AdminUserRowDto>"
+  },
+  {
+   "method": "GET",
+   "name": "getAdminUserDetail",
+   "path": "admin/users/{id}",
+   "returns": "AdminUserRowDto"
+  },
+  {
+   "method": "POST",
+   "name": "setUserSuspended",
+   "path": "admin/users/{id}/suspend",
+   "returns": "AdminUserRowDto"
+  },
+  {
+   "method": "POST",
+   "name": "resetUserSessions",
+   "path": "admin/users/{id}/reset-sessions",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getAdminUserOrders",
+   "path": "admin/users/{id}/orders",
+   "returns": "List<OrderDto>"
+  },
+  {
+   "method": "GET",
+   "name": "getAdminShops",
+   "path": "admin/shops",
+   "returns": "List<AdminShopRowDto>"
+  },
+  {
+   "method": "GET",
+   "name": "getAdminShopDetail",
+   "path": "admin/shops/{id}",
+   "returns": "AdminShopRowDto"
+  },
+  {
+   "method": "POST",
+   "name": "adminShopAction",
+   "path": "admin/shops/{id}/action",
+   "returns": "AdminShopRowDto"
+  },
+  {
+   "method": "PUT",
+   "name": "saveAdminShopNotes",
+   "path": "admin/shops/{id}/notes",
+   "returns": "AdminShopRowDto"
+  },
+  {
+   "method": "GET",
+   "name": "getAuditLog",
+   "path": "admin/audit-log",
+   "returns": "List<AuditLogEntryDto>"
+  },
+  {
+   "method": "GET",
+   "name": "getShopCollections",
+   "path": "shops/{id}/collections",
+   "returns": "List<ShopCollectionDto>"
+  },
+  {
+   "method": "GET",
+   "name": "getSellerCollections",
+   "path": "seller/collections",
+   "returns": "List<ShopCollectionDto>"
+  },
+  {
+   "method": "POST",
+   "name": "saveSellerCollection",
+   "path": "seller/collections",
+   "returns": "ShopCollectionDto"
+  },
+  {
+   "method": "DELETE",
+   "name": "deleteSellerCollection",
+   "path": "seller/collections",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getSellerStaff",
+   "path": "seller/staff",
+   "returns": "List<ShopStaffDto>"
+  },
+  {
+   "method": "POST",
+   "name": "saveSellerStaff",
+   "path": "seller/staff",
+   "returns": "ShopStaffDto"
+  },
+  {
+   "method": "DELETE",
+   "name": "deleteSellerStaff",
+   "path": "seller/staff",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getLocationAreas",
+   "path": "admin/locations",
+   "returns": "List<LocationAreaDto>"
+  },
+  {
+   "method": "POST",
+   "name": "saveLocationArea",
+   "path": "admin/locations",
+   "returns": "LocationAreaDto"
+  },
+  {
+   "method": "DELETE",
+   "name": "deleteLocationArea",
+   "path": "admin/locations",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getPaymentProviders",
+   "path": "admin/payment-providers",
+   "returns": "List<PaymentProviderDto>"
+  },
+  {
+   "method": "POST",
+   "name": "savePaymentProvider",
+   "path": "admin/payment-providers",
+   "returns": "PaymentProviderDto"
+  },
+  {
+   "method": "DELETE",
+   "name": "deletePaymentProvider",
+   "path": "admin/payment-providers",
+   "returns": "Boolean"
+  },
+  {
+   "method": "GET",
+   "name": "getContentEntries",
+   "path": "admin/content",
+   "returns": "List<ContentEntryDto>"
+  },
+  {
+   "method": "POST",
+   "name": "saveContentEntry",
+   "path": "admin/content",
+   "returns": "ContentEntryDto"
+  },
+  {
+   "method": "GET",
+   "name": "getPopularSearches",
+   "path": "search/popular",
+   "returns": "List<String>"
+  },
+  {
+   "method": "GET",
+   "name": "getUiOptions",
+   "path": "config/ui-options",
+   "returns": "UiOptionsDto"
+  },
+  {
+   "method": "GET",
+   "name": "getPlatformSwitches",
+   "path": "admin/platform-switches",
+   "returns": "List<PlatformSwitchDto>"
+  },
+  {
+   "method": "POST",
+   "name": "savePlatformSwitch",
+   "path": "admin/platform-switches",
+   "returns": "PlatformSwitchDto"
+  },
+  {
+   "method": "GET",
+   "name": "getAdminDisputes",
+   "path": "admin/disputes",
+   "returns": "List<AdminDisputeCaseDto>"
+  },
+  {
+   "method": "POST",
+   "name": "decideDispute",
+   "path": "admin/disputes/{orderId}/decision",
+   "returns": "AdminDisputeCaseDto"
+  },
+  {
+   "method": "GET",
+   "name": "getAdminReport",
+   "path": "admin/reports",
+   "returns": "AdminReportRowDto"
+  },
+  {
+   "method": "GET",
+   "name": "getDevEnvironment",
+   "path": "admin/devtools/environment",
+   "returns": "Map<String, String>"
+  },
+  {
+   "method": "POST",
+   "name": "devDataAction",
+   "path": "admin/devtools/data",
+   "returns": "Boolean"
+  },
+  {
+   "method": "PUT",
+   "name": "updateDevConfig",
+   "path": "admin/devtools/config",
+   "returns": "AdminSettingsDto"
+  },
+  {
+   "method": "GET",
+   "name": "exportDevSnapshot",
+   "path": "admin/devtools/snapshot",
+   "returns": "String"
+  },
+  {
+   "method": "GET",
+   "name": "testDevConnection",
+   "path": "admin/devtools/test",
+   "returns": "Map<String, String>"
+  }
+ ],
+ "enums": [
+  "SuqiLanguageCode"
+ ],
+ "models": {
+  "AdminBroadcastDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "title",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "body",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "audience",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "imageUrl",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "destinationType",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "targetId",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "scheduledAt",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "status",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "sentCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "openedCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "isTemplate",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": false,
+    "name": "createdAt",
+    "type": "String"
+   }
+  ],
+  "AdminDisputeCaseDto": [
+   {
+    "hasDefault": false,
+    "name": "orderId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "orderReference",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "buyerUserId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "buyerName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "sellerName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopName",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "buyerClaim",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "sellerResponse",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "evidence",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "amount",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "status",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "resolutionNote",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "createdAt",
+    "type": "String"
+   }
+  ],
+  "AdminFinanceOverviewDto": [
+   {
+    "hasDefault": true,
+    "name": "platformRevenue",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "commissionRevenue",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "subscriptionRevenue",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "pendingPayoutsTotal",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "pendingPayoutsCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "rules",
+    "type": "List<CommissionRuleDto>"
+   },
+   {
+    "hasDefault": true,
+    "name": "payoutRequests",
+    "type": "List<PayoutRequestDto>"
+   },
+   {
+    "hasDefault": true,
+    "name": "ledger",
+    "type": "List<LedgerEntryDto>"
+   }
+  ],
+  "AdminPlatformConfigDto": [
+   {
+    "hasDefault": true,
+    "name": "locations",
+    "type": "List<LocationAreaDto>"
+   },
+   {
+    "hasDefault": true,
+    "name": "providers",
+    "type": "List<PaymentProviderDto>"
+   },
+   {
+    "hasDefault": true,
+    "name": "switches",
+    "type": "List<PlatformSwitchDto>"
+   }
+  ],
+  "AdminReportRowDto": [
+   {
+    "hasDefault": false,
+    "name": "label",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "columns",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "rows",
+    "type": "List<List<String>>"
+   },
+   {
+    "hasDefault": true,
+    "name": "isMissingTranslation",
+    "type": "Boolean"
+   }
+  ],
+  "AdminSettingsDto": [
+   {
+    "hasDefault": true,
+    "name": "isChatEnabled",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "isExternalContactEnabled",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "isSubscriptionModeEnabled",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "sellerReviewsEnabled",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "showFeaturedShops",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "activePlanName",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "activePlanPrice",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "homeSectionsOrder",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "hiddenHomeSections",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "isPilotMode",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "pilotEndDate",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "maintenanceMode",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "maintenanceMessage",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "enforceMinVersion",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "minAppVersion",
+    "type": "String"
+   }
+  ],
+  "AdminShopRowDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "name",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "logoUrl",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "ownerUserId",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "ownerName",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "category",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "shopType",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isVerified",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "verificationStatus",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isSuspended",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "isFeatured",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "planName",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "productsCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "ordersCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "gmv",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "notes",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "createdAt",
+    "type": "String"
+   }
+  ],
+  "AdminUserRowDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "name",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "phone",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "email",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "avatarUrl",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "role",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "activeRole",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "region",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "city",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "subCity",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isSuspended",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "ordersCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "totalSpent",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "reviewsCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "reportsAgainst",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "createdAt",
+    "type": "String"
+   }
+  ],
+  "AttributeDef": [
+   {
+    "hasDefault": false,
+    "name": "key",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "label",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "type",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "options",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "unit",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "required",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "enabled",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "selectable",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "group",
+    "type": "String"
+   }
+  ],
+  "AuditLogEntryDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "actorUserId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "actorName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "actorRole",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "action",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "targetType",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "targetId",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "targetLabel",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "beforeValue",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "afterValue",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "note",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "createdAt",
+    "type": "String"
+   }
+  ],
+  "CartItemDto": [
+   {
+    "hasDefault": true,
+    "name": "id",
+    "type": "Long"
+   },
+   {
+    "hasDefault": false,
+    "name": "userId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "productId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopVerified",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": false,
+    "name": "productName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "productImageUrl",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "unitPrice",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "quantity",
+    "type": "Int"
+   },
+   {
+    "hasDefault": false,
+    "name": "selectedVariation",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "stockAvailable",
+    "type": "Int"
+   }
+  ],
+  "CategoryDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "name",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "nameAmharic",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "nameAfaanOromo",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "icon",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "imageUrl",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "subCategories",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "isActive",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "sortOrder",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "linkedItemTypes",
+    "type": "List<String>"
+   }
+  ],
+  "ChatMessageDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "conversationId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "senderType",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "message",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "timestamp",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "productContextName",
+    "type": "String?"
+   },
+   {
+    "hasDefault": true,
+    "name": "productContextPrice",
+    "type": "String?"
+   },
+   {
+    "hasDefault": true,
+    "name": "productContextImage",
+    "type": "String?"
+   },
+   {
+    "hasDefault": true,
+    "name": "isRead",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "imageUrl",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "orderContextRef",
+    "type": "String?"
+   },
+   {
+    "hasDefault": true,
+    "name": "orderContextStatus",
+    "type": "String?"
+   },
+   {
+    "hasDefault": true,
+    "name": "orderContextTotal",
+    "type": "String?"
+   },
+   {
+    "hasDefault": true,
+    "name": "threadCategory",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "customerUserId",
+    "type": "String"
+   }
+  ],
+  "CommissionRuleDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "categoryId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "categoryName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "ratePercent",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "minPayoutAmount",
+    "type": "Double"
+   }
+  ],
+  "ContentEntryDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "section",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "titleEn",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "titleAm",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "titleOm",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "bodyEn",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "bodyAm",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "bodyOm",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isPublished",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "updatedAt",
+    "type": "String"
+   }
+  ],
+  "FlaggedReviewDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "authorName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "reason",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "reviewText",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "status",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "createdAt",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "reviewId",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "productName",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "rating",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "moderatorNote",
+    "type": "String"
+   }
+  ],
+  "FlashSaleDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "productId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "productName",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "productImageUrl",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "categoryId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "originalPrice",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "salePrice",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "discountPercent",
+    "type": "Int"
+   },
+   {
+    "hasDefault": false,
+    "name": "stockCap",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "claimedCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "startAt",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "endAt",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isActive",
+    "type": "Boolean"
+   }
+  ],
+  "ItemTypeDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "label",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "emoji",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "categoryId",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "group",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "attributes",
+    "type": "List<AttributeDef>"
+   },
+   {
+    "hasDefault": true,
+    "name": "sortOrder",
+    "type": "Int"
+   }
+  ],
+  "LedgerEntryDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "type",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "title",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "subtitle",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "amount",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "grossAmount",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "feeAmount",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "orderRef",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "weekLabel",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "createdAt",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "status",
+    "type": "String"
+   }
+  ],
+  "LocationAreaDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "name",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "nameAm",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "nameOm",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "parentId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "level",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isEnabled",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "isDefaultZone",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "sortOrder",
+    "type": "Int"
+   }
+  ],
+  "MediaItem": [
+   {
+    "hasDefault": false,
+    "name": "url",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "type",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "thumbnailUrl",
+    "type": "String"
+   }
+  ],
+  "MonthlyStatementDto": [
+   {
+    "hasDefault": false,
+    "name": "monthKey",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "monthLabel",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "grossSales",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "commissions",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "refunds",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "payouts",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "netAmount",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "ordersCount",
+    "type": "Int"
+   }
+  ],
+  "NotificationDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "type",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "title",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "body",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "timestamp",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isRead",
+    "type": "Boolean"
+   }
+  ],
+  "OrderDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "orderReference",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "customerUserId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "customerName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "customerPhone",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "deliveryAddress",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "items",
+    "type": "List<OrderItemDto>"
+   },
+   {
+    "hasDefault": false,
+    "name": "subtotal",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "deliveryFee",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "discountAmount",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "totalAmount",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "promoCodeUsed",
+    "type": "String?"
+   },
+   {
+    "hasDefault": false,
+    "name": "deliveryOptionTitle",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "deliveryOptionType",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "deliveryEstimatedDays",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "paymentMethodTitle",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "paymentMethodType",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "paymentMethodAccount",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "transactionReference",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "paymentStatus",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "rejectionReason",
+    "type": "String?"
+   },
+   {
+    "hasDefault": true,
+    "name": "verificationNotes",
+    "type": "String?"
+   },
+   {
+    "hasDefault": true,
+    "name": "verifiedBy",
+    "type": "String?"
+   },
+   {
+    "hasDefault": true,
+    "name": "verifiedAt",
+    "type": "String?"
+   },
+   {
+    "hasDefault": false,
+    "name": "orderStatus",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "createdAt",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "receiptImageUri",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "payerIdentifier",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "sellerNotes",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "courierName",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "courierPhone",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "dispatchedAt",
+    "type": "String?"
+   },
+   {
+    "hasDefault": true,
+    "name": "deliveredAt",
+    "type": "String?"
+   },
+   {
+    "hasDefault": true,
+    "name": "transferredAmount",
+    "type": "Double?"
+   },
+   {
+    "hasDefault": true,
+    "name": "disputeNote",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "disputeResolution",
+    "type": "String"
+   }
+  ],
+  "OrderItemDto": [
+   {
+    "hasDefault": false,
+    "name": "productId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "productName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "productImageUrl",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "variation",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "unitPrice",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "quantity",
+    "type": "Int"
+   },
+   {
+    "hasDefault": false,
+    "name": "totalPrice",
+    "type": "Double"
+   }
+  ],
+  "OwnerChartSlice": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "label",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "value",
+    "type": "Double"
+   }
+  ],
+  "OwnerDashboardMetricsDto": [
+   {
+    "hasDefault": true,
+    "name": "rangeDays",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "totalGmv",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "previousGmv",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "platformRevenue",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "totalOrders",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "activeShops",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "totalUsers",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "newUsersCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "newShopsCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "conversionRate",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "gmvLabels",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "gmvValues",
+    "type": "List<Double>"
+   },
+   {
+    "hasDefault": true,
+    "name": "previousGmvValues",
+    "type": "List<Double>"
+   },
+   {
+    "hasDefault": true,
+    "name": "statusLabels",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "statusCounts",
+    "type": "List<Double>"
+   },
+   {
+    "hasDefault": true,
+    "name": "growthLabels",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "newUsersSeries",
+    "type": "List<Double>"
+   },
+   {
+    "hasDefault": true,
+    "name": "newShopsSeries",
+    "type": "List<Double>"
+   },
+   {
+    "hasDefault": true,
+    "name": "topCategories",
+    "type": "List<OwnerChartSlice>"
+   },
+   {
+    "hasDefault": true,
+    "name": "topShops",
+    "type": "List<OwnerTopShopMetric>"
+   },
+   {
+    "hasDefault": true,
+    "name": "verificationsWaitingOver24h",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "flaggedOrStalePaymentsCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "openTicketsAndDisputesCount",
+    "type": "Int"
+   }
+  ],
+  "OwnerTopShopMetric": [
+   {
+    "hasDefault": false,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "isVerified",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": false,
+    "name": "gmv",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "ordersCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "sparkline",
+    "type": "List<Float>"
+   }
+  ],
+  "PageMeta": [
+   {
+    "hasDefault": true,
+    "name": "page",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "per",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "total",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "hasMore",
+    "type": "Boolean"
+   }
+  ],
+  "PaymentProviderDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "displayName",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "logoEmoji",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "accountFormat",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "referenceHint",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isActive",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "sortOrder",
+    "type": "Int"
+   }
+  ],
+  "PayoutAccountDto": [
+   {
+    "hasDefault": true,
+    "name": "providerType",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "bankName",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "accountName",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "accountNumber",
+    "type": "String"
+   }
+  ],
+  "PayoutRequestDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "amount",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "providerType",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "bankName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "accountName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "accountNumber",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "status",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "referenceCode",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "note",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "createdAt",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "processedAt",
+    "type": "String"
+   }
+  ],
+  "PlatformSwitchDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "groupName",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isEnabled",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "numericValue",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "sortOrder",
+    "type": "Int"
+   }
+  ],
+  "ProductDetails": [
+   {
+    "hasDefault": true,
+    "name": "itemType",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "media",
+    "type": "List<MediaItem>"
+   },
+   {
+    "hasDefault": true,
+    "name": "attributes",
+    "type": "List<AttributeDef>"
+   },
+   {
+    "hasDefault": true,
+    "name": "values",
+    "type": "Map<String, List<String>>"
+   },
+   {
+    "hasDefault": true,
+    "name": "variants",
+    "type": "List<ProductVariant>"
+   }
+  ],
+  "ProductDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopVerified",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": false,
+    "name": "name",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "nameAmharic",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "nameAfaanOromo",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "description",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "descriptionAmharic",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "descriptionAfaanOromo",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "primaryImageUrl",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "extraImages",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": false,
+    "name": "categoryId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "subCategory",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "price",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "originalPrice",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "discountPercent",
+    "type": "Int"
+   },
+   {
+    "hasDefault": false,
+    "name": "stockQuantity",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "stockHoldEnabled",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": false,
+    "name": "rating",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "reviewCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": false,
+    "name": "soldCount",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "colors",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "sizesOrSpecs",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "status",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isWishlisted",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "details",
+    "type": "ProductDetails"
+   }
+  ],
+  "ProductQuestionDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "productId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "askerName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "question",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "answer",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "answeredByShop",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": false,
+    "name": "createdAt",
+    "type": "String"
+   }
+  ],
+  "ProductVariant": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "options",
+    "type": "Map<String, String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "sku",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "price",
+    "type": "Double?"
+   },
+   {
+    "hasDefault": true,
+    "name": "stock",
+    "type": "Int?"
+   },
+   {
+    "hasDefault": true,
+    "name": "imageUrl",
+    "type": "String"
+   }
+  ],
+  "PromoBannerDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "badge",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "title",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "highlight",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "subtitle",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "buttonText",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "imageUrl",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "targetCategory",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "targetName",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isActive",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "sortOrder",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "badgeIcon",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "destinationType",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "targetId",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "startDate",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "endDate",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "audience",
+    "type": "String"
+   }
+  ],
+  "PromoCodeDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "code",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "discountType",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "discountValue",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "minOrderAmount",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "validUntil",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isActive",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "scopeType",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "scopeTargetIds",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "maxUsesTotal",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "usesCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "perCustomerLimit",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "startDate",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "ordersCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "revenueGenerated",
+    "type": "Double"
+   }
+  ],
+  "ReturnItemDto": [
+   {
+    "hasDefault": false,
+    "name": "productId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "productName",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "productImageUrl",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "quantity",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "unitPrice",
+    "type": "Double"
+   }
+  ],
+  "ReturnRequestDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "orderId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "orderReference",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "customerUserId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "customerName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "items",
+    "type": "List<ReturnItemDto>"
+   },
+   {
+    "hasDefault": false,
+    "name": "refundAmount",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "reason",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "comment",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "photos",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "resolution",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "status",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "sellerNote",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "refundMethod",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "createdAt",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "updatedAt",
+    "type": "String"
+   }
+  ],
+  "ReviewDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "userId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "userName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "userAvatar",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "targetType",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "targetId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "rating",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "comment",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isVerifiedPurchase",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": false,
+    "name": "date",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "tags",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "photos",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "isAnonymous",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "helpfulCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "isHelpfulByCurrentUser",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "sellerReply",
+    "type": "String?"
+   },
+   {
+    "hasDefault": true,
+    "name": "sellerReplyAt",
+    "type": "String?"
+   }
+  ],
+  "SavedAddressDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "fullName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "phone",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "region",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "city",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "subCity",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "streetOrLandmark",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "deliveryInstructions",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isDefault",
+    "type": "Boolean"
+   }
+  ],
+  "SellerAnalyticsDto": [
+   {
+    "hasDefault": true,
+    "name": "rangeDays",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "allowedMaxDays",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "isProLocked",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "totalRevenue",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "totalOrders",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "productViews",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "cartAdds",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "completedOrders",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "revenueLabels",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "revenueValues",
+    "type": "List<Double>"
+   },
+   {
+    "hasDefault": true,
+    "name": "statusLabels",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "statusCounts",
+    "type": "List<Double>"
+   },
+   {
+    "hasDefault": true,
+    "name": "topProducts",
+    "type": "List<SellerProductMetricDto>"
+   },
+   {
+    "hasDefault": true,
+    "name": "customerAreas",
+    "type": "List<SellerAreaMetricDto>"
+   },
+   {
+    "hasDefault": true,
+    "name": "paymentSplit",
+    "type": "List<OwnerChartSlice>"
+   }
+  ],
+  "SellerAreaMetricDto": [
+   {
+    "hasDefault": false,
+    "name": "subCity",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "customersCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": false,
+    "name": "ordersCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": false,
+    "name": "revenue",
+    "type": "Double"
+   }
+  ],
+  "SellerEarningsSummaryDto": [
+   {
+    "hasDefault": false,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "availableBalance",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "pendingBalance",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "minPayoutAmount",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "defaultCommissionRate",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "payoutAccount",
+    "type": "PayoutAccountDto"
+   },
+   {
+    "hasDefault": true,
+    "name": "ledger",
+    "type": "List<LedgerEntryDto>"
+   },
+   {
+    "hasDefault": true,
+    "name": "statements",
+    "type": "List<MonthlyStatementDto>"
+   },
+   {
+    "hasDefault": true,
+    "name": "payoutRequests",
+    "type": "List<PayoutRequestDto>"
+   }
+  ],
+  "SellerProductMetricDto": [
+   {
+    "hasDefault": false,
+    "name": "productId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "productName",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "imageUrl",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "revenue",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "unitsSold",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "sparkline",
+    "type": "List<Float>"
+   }
+  ],
+  "SessionDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "deviceName",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "platform",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "lastActiveAt",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "current",
+    "type": "Boolean"
+   }
+  ],
+  "ShopCollectionDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "name",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "productIds",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "isVisible",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "sortOrder",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "createdAt",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "coverImageUrl",
+    "type": "String"
+   }
+  ],
+  "ShopDeliveryOptionDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "optionType",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "title",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "fee",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "estimatedTime",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isEnabled",
+    "type": "Boolean"
+   }
+  ],
+  "ShopDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "ownerUserId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "name",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "slug",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "logoUrl",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "coverUrl",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "category",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopType",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "description",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "rating",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "reviewCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": false,
+    "name": "isVerified",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": false,
+    "name": "verificationStatus",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "phone",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "telegramLink",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "whatsappLink",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "address",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "region",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "city",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "subCity",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "followersCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": false,
+    "name": "productCount",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "isVacationMode",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "acceptsOrders",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "isFollowing",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "requireReceiptScreenshot",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "businessHoursJson",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "vacationReturnDate",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "vacationNote",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "freeDeliveryThreshold",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "coverageSubCitiesCsv",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "verificationDocsJson",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "verificationRejectionReason",
+    "type": "String?"
+   },
+   {
+    "hasDefault": true,
+    "name": "createdAt",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "galleryJson",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "instagramLink",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "tiktokLink",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "websiteUrl",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "returnPolicy",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "deliveryNotesPolicy",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "standardCutoffTime",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "expressCutoffTime",
+    "type": "String"
+   }
+  ],
+  "ShopPaymentMethodDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "providerType",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "bankName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "accountName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "accountNumber",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "instructions",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isRequired",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "isEnabled",
+    "type": "Boolean"
+   }
+  ],
+  "ShopStaffDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "name",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "phone",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "role",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isActive",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "createdAt",
+    "type": "String"
+   }
+  ],
+  "StaffInviteDto": [
+   {
+    "hasDefault": false,
+    "name": "code",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "link",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "expiresAt",
+    "type": "String"
+   }
+  ],
+  "SubscriptionPlanDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "name",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "monthlyPrice",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "yearlyPrice",
+    "type": "Double"
+   },
+   {
+    "hasDefault": false,
+    "name": "maxProducts",
+    "type": "Int"
+   },
+   {
+    "hasDefault": false,
+    "name": "featuresCsv",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isPopular",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "isActive",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "maxPromoCodes",
+    "type": "Int"
+   },
+   {
+    "hasDefault": true,
+    "name": "analyticsDays",
+    "type": "Int"
+   }
+  ],
+  "SubscriptionUpgradeDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "shopName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "planId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "planName",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "billingCycle",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "amount",
+    "type": "Double"
+   },
+   {
+    "hasDefault": true,
+    "name": "paymentMethodTitle",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "transactionReference",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "receiptImageUri",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "status",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "adminNote",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "createdAt",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "reviewedAt",
+    "type": "String"
+   }
+  ],
+  "SupportTicketDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "userId",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "orderId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "category",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "subject",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "description",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "status",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "createdAt",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "priority",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "requesterRole",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "assignedTo",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "resolutionSummary",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "updatedAt",
+    "type": "String"
+   }
+  ],
+  "SupportTicketMessageDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "ticketId",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "senderRole",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "senderName",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "message",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isInternalNote",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": false,
+    "name": "createdAt",
+    "type": "String"
+   }
+  ],
+  "UiOptionsDto": [
+   {
+    "hasDefault": true,
+    "name": "itemTypeEmojis",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "itemTypeGroups",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "adminTiers",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "shopStaffRoles",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "broadcastAudiences",
+    "type": "List<String>"
+   },
+   {
+    "hasDefault": true,
+    "name": "platformSwitchGroups",
+    "type": "List<String>"
+   }
+  ],
+  "UserDto": [
+   {
+    "hasDefault": false,
+    "name": "id",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "name",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "phone",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "email",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "avatarUrl",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "role",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "preferredLanguage",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "region",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "city",
+    "type": "String"
+   },
+   {
+    "hasDefault": false,
+    "name": "subCity",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "shopId",
+    "type": "String?"
+   },
+   {
+    "hasDefault": true,
+    "name": "defaultAddressId",
+    "type": "String?"
+   },
+   {
+    "hasDefault": true,
+    "name": "adminTier",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "gender",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "birthday",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "activeRole",
+    "type": "String"
+   },
+   {
+    "hasDefault": true,
+    "name": "isActiveSession",
+    "type": "Boolean"
+   },
+   {
+    "hasDefault": true,
+    "name": "createdAt",
+    "type": "String"
+   }
+  ]
+ }
+}

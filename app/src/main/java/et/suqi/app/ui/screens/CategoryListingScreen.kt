@@ -8,6 +8,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import et.suqi.app.ui.components.OnEndReached
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
@@ -94,23 +95,55 @@ fun CategoryListingScreen(
         applyClientFilters(rawProducts)
     }
 
-    fun loadProducts() {
+    var nextPage by remember { mutableIntStateOf(2) }
+    var hasMore by remember { mutableStateOf(false) }
+    var loadingMore by remember { mutableStateOf(false) }
+
+    fun loadMore() {
+        if (loadingMore || !hasMore) return
+        loadingMore = true
         coroutineScope.launch {
-            isLoading = rawProducts.isEmpty()
-            val res = viewModel.repository.getProducts(
+            val res = viewModel.repository.getProductsPage(
+                page = nextPage,
                 categoryId = if (categoryId == "all") null else categoryId,
                 subCategory = if (selectedSubCategory == "All") null else selectedSubCategory,
                 inStockOnly = inStockOnly,
                 sortBy = sortBy
             )
-            val baseList = if (res.success && !res.data.isNullOrEmpty()) {
-                res.data
+            if (res.ok) {
+                val known = rawProducts.map { it.id }.toSet()
+                rawProducts = rawProducts + res.items.filter { it.id !in known }
+                hasMore = res.hasMore
+                nextPage++
+            } else {
+                hasMore = false
+            }
+            loadingMore = false
+        }
+    }
+    listState.OnEndReached(enabled = hasMore && !loadingMore) { loadMore() }
+
+    fun loadProducts() {
+        coroutineScope.launch {
+            isLoading = rawProducts.isEmpty()
+            val res = viewModel.repository.getProductsPage(
+                page = 1,
+                categoryId = if (categoryId == "all") null else categoryId,
+                subCategory = if (selectedSubCategory == "All") null else selectedSubCategory,
+                inStockOnly = inStockOnly,
+                sortBy = sortBy
+            )
+            hasMore = res.ok && res.hasMore
+            nextPage = 2
+            val baseList = if (res.ok && res.items.isNotEmpty()) {
+                res.items
             } else if (selectedSubCategory != "All") {
                 val catRes = viewModel.repository.getProducts(
                     categoryId = if (categoryId == "all") null else categoryId,
                     inStockOnly = inStockOnly,
                     sortBy = sortBy
                 )
+                hasMore = false // the fallback filters one full list on the device
                 val catData = catRes.data.orEmpty()
                 val matching = catData.filter {
                     it.subCategory.contains(selectedSubCategory, ignoreCase = true) ||
@@ -119,7 +152,7 @@ fun CategoryListingScreen(
                 }
                 if (matching.isNotEmpty()) matching else catData
             } else {
-                res.data.orEmpty()
+                res.items
             }
             rawProducts = baseList
             if (selectedSubCategory == "All" && !inStockOnly && sortBy == "POPULAR") {

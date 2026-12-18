@@ -11,6 +11,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import et.suqi.app.ui.components.OnEndReached
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
@@ -73,17 +74,42 @@ fun MyOrdersScreen(
 
     val filterTabs = listOf("All", "Pending", "Confirmed", "Delivered", "Cancelled")
 
+    var nextPage by remember { mutableIntStateOf(2) }
+    var hasMore by remember { mutableStateOf(false) }
+    var loadingMore by remember { mutableStateOf(false) }
+
     fun loadOrders() {
         coroutineScope.launch {
             isLoading = orders.isEmpty()
-            val res = viewModel.repository.getOrders()
-            if (res.success && res.data != null) {
-                orders = res.data
-                viewModel.cachedBuyerOrders = res.data
+            val res = viewModel.repository.getOrdersPage(1)
+            if (res.ok) {
+                orders = res.items
+                viewModel.cachedBuyerOrders = res.items
+                hasMore = res.hasMore
+                nextPage = 2
             }
             isLoading = false
         }
     }
+
+    fun loadMore() {
+        if (loadingMore || !hasMore) return
+        loadingMore = true
+        coroutineScope.launch {
+            val res = viewModel.repository.getOrdersPage(nextPage)
+            if (res.ok) {
+                val known = orders.map { it.id }.toSet()
+                orders = orders + res.items.filter { it.id !in known }
+                viewModel.cachedBuyerOrders = orders
+                hasMore = res.hasMore
+                nextPage++
+            } else {
+                hasMore = false // stop retrying in a loop; pull to refresh or reopen the screen
+            }
+            loadingMore = false
+        }
+    }
+    listState.OnEndReached(enabled = hasMore && !loadingMore) { loadMore() }
 
     LaunchedEffect(Unit) {
         loadOrders()
@@ -424,6 +450,52 @@ fun OrderDetailScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            // Buyer dispute (live server only)
+            item {
+                var showDispute by remember { mutableStateOf(false) }
+                var reason by remember { mutableStateOf("") }
+                var sending by remember { mutableStateOf(false) }
+                if (currentOrder.disputeResolution.isNotBlank()) {
+                    SuqiSectionCard {
+                        Text("Dispute: ${currentOrder.disputeResolution.lowercase().replace('_', ' ')}", fontFamily = SuqiFontFamily, fontWeight = FontWeight.SemiBold, color = colors.primaryText)
+                        if (currentOrder.disputeNote.isNotBlank()) {
+                            Text(currentOrder.disputeNote, fontFamily = SuqiFontFamily, fontSize = 13.sp, color = colors.secondaryText)
+                        }
+                    }
+                } else if (!et.suqi.app.data.api.BackendConfig.useBuiltinSqliteBackend && !currentOrder.orderStatus.equals("Cancelled", ignoreCase = true)) {
+                    OutlinedButton(
+                        onClick = { showDispute = true },
+                        shape = RoundedCornerShape(999.dp),
+                        border = BorderStroke(1.dp, colors.border),
+                        modifier = Modifier.fillMaxWidth().testTag("btn_open_dispute")
+                    ) { Text("Report a problem with this order", fontFamily = SuqiFontFamily, color = colors.primaryText) }
+                }
+                if (showDispute) {
+                    SuqiBottomSheet(onDismissRequest = { showDispute = false }, title = "Report a problem") {
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Text("Tell us what went wrong (at least 10 characters). Suqi support will review it and contact both sides.", fontFamily = SuqiFontFamily, fontSize = 13.sp, color = colors.secondaryText)
+                            SuqiTextField(value = reason, onValueChange = { reason = it.take(1000) }, label = "What happened?", placeholder = "The item never arrived", testTag = "dispute_reason_input")
+                            SuqiButton(
+                                text = if (sending) strings.common.processingLabel else "Submit",
+                                isPill = true,
+                                enabled = !sending && reason.trim().length >= 10,
+                                onClick = {
+                                    sending = true
+                                    coroutineScope.launch {
+                                        val res = viewModel.repository.openDispute(currentOrder.id, reason.trim())
+                                        sending = false
+                                        viewModel.showToast(if (res.success) "Dispute opened" else res.message.orEmpty())
+                                        if (res.success) { showDispute = false; loadOrder() }
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                                testTag = "dispute_submit"
+                            )
+                        }
+                    }
+                }
+            }
+
             // Status Header Card
             item {
                 SuqiSectionCard {

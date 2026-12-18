@@ -888,8 +888,12 @@ data class ApiResponse<T>(
     val success: Boolean,
     val message: String? = null,
     val data: T? = null,
-    val errorCode: String? = null
+    val errorCode: String? = null,
+    val meta: PageMeta? = null
 )
+
+@JsonClass(generateAdapter = true)
+data class PageMeta(val page: Int = 1, val per: Int = 100, val total: Int = 0, val hasMore: Boolean = false)
 
 @JsonClass(generateAdapter = true)
 data class ShopCollectionDto(

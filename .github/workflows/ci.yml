@@ -8,6 +8,10 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "17" }
       - uses: gradle/actions/setup-gradle@v4
+      - name: API contract is current (tools/contract.json is what the Laravel tests check against)
+        run: |
+          python3 tools/gen_contract.py > /tmp/contract.json
+          diff -u tools/contract.json /tmp/contract.json || { echo "Models or endpoints changed: run python3 tools/gen_contract.py > tools/contract.json and copy it to the API's tests/contract/"; exit 1; }
       - name: Unit tests (dev flavor uses the builtin backend)
         run: ./gradlew testDevDebugUnitTest
       - name: Staging build (remote backend)

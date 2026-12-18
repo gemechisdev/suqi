@@ -4,6 +4,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import et.suqi.app.ui.components.OnEndReached
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
@@ -62,18 +63,43 @@ fun NotificationsScreen(
     var isLoading by remember { mutableStateOf(notifications.isEmpty()) }
     val listState = rememberLazyListState()
 
+    var nextPage by remember { mutableIntStateOf(2) }
+    var hasMore by remember { mutableStateOf(false) }
+    var loadingMore by remember { mutableStateOf(false) }
+
     fun loadNotifications() {
         coroutineScope.launch {
             isLoading = notifications.isEmpty()
-            val res = viewModel.repository.getNotifications()
-            if (res.success && res.data != null) {
-                notifications = res.data
-                viewModel.cachedNotifications = res.data
+            val res = viewModel.repository.getNotificationsPage(1)
+            if (res.ok) {
+                notifications = res.items
+                viewModel.cachedNotifications = res.items
+                hasMore = res.hasMore
+                nextPage = 2
             }
             viewModel.refreshUnreadNotifications()
             isLoading = false
         }
     }
+
+    fun loadMore() {
+        if (loadingMore || !hasMore) return
+        loadingMore = true
+        coroutineScope.launch {
+            val res = viewModel.repository.getNotificationsPage(nextPage)
+            if (res.ok) {
+                val known = notifications.map { it.id }.toSet()
+                notifications = notifications + res.items.filter { it.id !in known }
+                viewModel.cachedNotifications = notifications
+                hasMore = res.hasMore
+                nextPage++
+            } else {
+                hasMore = false
+            }
+            loadingMore = false
+        }
+    }
+    listState.OnEndReached(enabled = hasMore && !loadingMore) { loadMore() }
 
     LaunchedEffect(Unit) { loadNotifications() }
 
