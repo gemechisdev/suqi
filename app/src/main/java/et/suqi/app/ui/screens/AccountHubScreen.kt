@@ -503,6 +503,15 @@ fun AccountHubScreen(
                         testTag = "account_menu_notifications"
                     )
                     HorizontalDivider(color = colors.border, modifier = Modifier.padding(horizontal = 8.dp))
+                    if (!et.suqi.app.data.api.BackendConfig.useBuiltinSqliteBackend) {
+                        SuqiListRow(
+                            icon = LucideIcons.Lock,
+                            title = "Account security",
+                            onClick = { viewModel.navigate(ScreenDestination.AccountSecurity) },
+                            testTag = "account_menu_security"
+                        )
+                        HorizontalDivider(color = colors.border, modifier = Modifier.padding(horizontal = 8.dp))
+                    }
                     SuqiListRow(
                         icon = LucideIcons.Settings,
                         title = strings.settingsTitle,

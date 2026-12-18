@@ -110,10 +110,14 @@ abstract class SuqiDatabase : RoomDatabase() {
         if (isSeedVerified) return
         seedMutex.withLock {
             if (isSeedVerified) return
-            if (productDao().getAllProducts().isEmpty()) {
-                SeedData.seedDatabase(this)
-            } else {
-                SeedData.ensureSecondaryTablesSeeded(this)
+            // BuildConfig.USE_BUILTIN_BACKEND is a compile-time constant: R8 drops this branch (and the
+            // seed data) from staging and prod builds.
+            if (et.suqi.app.BuildConfig.USE_BUILTIN_BACKEND) {
+                if (productDao().getAllProducts().isEmpty()) {
+                    SeedData.seedDatabase(this)
+                } else {
+                    SeedData.ensureSecondaryTablesSeeded(this)
+                }
             }
             val persistedTypes = itemTypeDao().getAllItemTypes()
             if (persistedTypes.isNotEmpty()) {

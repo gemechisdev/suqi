@@ -278,6 +278,7 @@ fun SuqiAppRoot(
                             else RemoteAuthScreen(viewModel = viewModel)
                         is ScreenDestination.Onboarding -> OnboardingScreen(viewModel = viewModel)
                         is ScreenDestination.BecomeSeller -> BecomeSellerScreen(viewModel = viewModel)
+                        is ScreenDestination.AccountSecurity -> AccountSecurityScreen(viewModel = viewModel)
 
                         // Seller Studio (Role-Gated)
                         is ScreenDestination.SellerStudio -> {

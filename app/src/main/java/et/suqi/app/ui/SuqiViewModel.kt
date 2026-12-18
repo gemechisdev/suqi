@@ -27,6 +27,7 @@ sealed class ScreenDestination {
     data object Account : ScreenDestination()
     data object ProfileEdit : ScreenDestination()
     data object Auth : ScreenDestination()
+    data object AccountSecurity : ScreenDestination()
     data object Onboarding : ScreenDestination()
     data object BecomeSeller : ScreenDestination()
     data object SellerStudio : ScreenDestination()
@@ -746,6 +747,11 @@ class SuqiViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /** Bumped when sign-in methods change so the security screen reloads. */
+    val securityRefresh = MutableStateFlow(0)
+
+    private fun currentScreenIs(d: ScreenDestination) = currentNavEntry.value.destination == d
+
     /** Common tail of every server sign-in. */
     fun finishSignIn(res: et.suqi.app.data.model.ApiResponse<et.suqi.app.data.model.UserDto>) {
         if (res.success) {
@@ -761,7 +767,13 @@ class SuqiViewModel(application: Application) : AndroidViewModel(application) {
         if (et.suqi.app.data.api.BackendConfig.useBuiltinSqliteBackend) return
         viewModelScope.launch {
             if (et.suqi.app.data.auth.TelegramAuth.isCallback(uri)) {
-                finishSignIn(repository.auth.telegram(uri))
+                if (_currentUser.value?.role?.let { it != "GUEST" } == true && currentScreenIs(ScreenDestination.AccountSecurity)) {
+                    val res = repository.auth.linkTelegram(uri)
+                    showToast(if (res.success) "Telegram added" else res.message.orEmpty())
+                    securityRefresh.value++
+                } else {
+                    finishSignIn(repository.auth.telegram(uri))
+                }
             } else if (uri.scheme == "suqi" && uri.host == "staff-invite") {
                 val res = repository.auth.redeemInvite(uri.lastPathSegment.orEmpty())
                 if (res.success) {

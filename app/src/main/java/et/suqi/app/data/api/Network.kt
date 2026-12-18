@@ -57,6 +57,7 @@ object Network {
             .readTimeout(30, TimeUnit.SECONDS)
             .writeTimeout(60, TimeUnit.SECONDS)
             .addInterceptor(errors)
+            .addInterceptor(mergePages)
             .addInterceptor(captureSession(store))
             .addInterceptor(headers(app, store))
         val uploader = builder.build()
@@ -88,6 +89,30 @@ object Network {
             builder.header("Idempotency-Key", hash)
         }
         chain.proceed(builder.build())
+    }
+
+    /** Lists come back in pages of up to 100; fetch the rest so screens that never "load more" still see every row. */
+    private val mergePages = Interceptor { chain ->
+        val request = chain.request()
+        val first = chain.proceed(request)
+        if (request.method != "GET" || !isApi(request) || request.url.queryParameter("page") != null || !first.isSuccessful) {
+            return@Interceptor first
+        }
+        val json = runCatching { JSONObject(first.peekBody(16L * 1024 * 1024).string()) }.getOrNull()
+        val data = json?.optJSONArray("data")
+        if (json == null || data == null || json.optJSONObject("meta")?.optBoolean("hasMore") != true) return@Interceptor first
+        first.close()
+        var page = 2
+        var more = true
+        while (more && page <= 10) {
+            val next = chain.proceed(request.newBuilder().url(request.url.newBuilder().setQueryParameter("page", "$page").build()).build())
+            val body = next.use { JSONObject(it.body?.string().orEmpty()) }
+            body.optJSONArray("data")?.let { rows -> for (i in 0 until rows.length()) data.put(rows.get(i)) }
+            more = body.optJSONObject("meta")?.optBoolean("hasMore") == true
+            page++
+        }
+        json.remove("meta")
+        first.newBuilder().body(json.toString().toResponseBody(JSON)).build()
     }
 
     /** Any response carrying an `auth` object updates the stored session. */

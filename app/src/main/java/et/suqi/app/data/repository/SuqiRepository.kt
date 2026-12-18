@@ -5,7 +5,7 @@ import et.suqi.app.data.api.BackendConfig
 import et.suqi.app.data.api.DevDiagnosticsLog
 import et.suqi.app.data.api.SuqiApiService
 import et.suqi.app.data.api.SuqiEndpoints
-import et.suqi.app.data.backend.BuiltinSqliteBackend
+import et.suqi.app.data.backend.BuiltinBackendFactory
 import et.suqi.app.data.local.SuqiDatabase
 import et.suqi.app.data.model.*
 import kotlinx.coroutines.flow.Flow
@@ -26,8 +26,7 @@ class SuqiRepository private constructor(context: Context) {
 
     suspend fun registerPushToken(token: String) = auth.pushToken(token)
 
-    private val db = SuqiDatabase.getInstance(context)
-    private val builtinBackend: SuqiApiService = BuiltinSqliteBackend(db)
+    private val builtinBackend: SuqiApiService by lazy { BuiltinBackendFactory.create(SuqiDatabase.getInstance(appContext)) }
 
     @Volatile
     private var cachedRemoteUrl: String = ""

@@ -77,6 +77,35 @@ class AuthRepository(private val context: Context, private val onSessionChanged:
 
     suspend fun redeemInvite(code: String) = session { api.redeemInvite(mapOf("code" to code)) }
 
+    suspend fun methods() = safe { api.methods() }
+    suspend fun sessions() = safe { api.sessions() }
+    suspend fun revokeSession(id: String) = safe { api.revokeSession(id) }
+    suspend fun changePassword(current: String, new: String) =
+        safe { api.changePassword(mapOf("currentPassword" to current, "newPassword" to new)) }
+    suspend fun unlink(provider: String) = safe { api.unlink(provider) }
+    suspend fun createStaffInvite(role: String, name: String) = safe { api.createStaffInvite(mapOf("role" to role, "name" to name)) }
+
+    suspend fun linkTelegram(callback: Uri): ApiResponse<Boolean> {
+        val body = TelegramAuth.payload(context, callback)
+            ?: return ApiResponse(success = false, message = "Telegram sign-in was cancelled or expired.")
+        return safe { api.link("telegram", body) }
+    }
+
+    suspend fun linkGoogle(activity: Activity): ApiResponse<Boolean> = safe {
+        val nonce = api.nonce().data ?: error("Could not start Google sign-in")
+        api.link("google", mapOf("idToken" to GoogleAuth.idToken(activity, nonce), "nonce" to nonce))
+    }
+
+    /** Adds email + password to a Telegram- or Google-only account. Send once without a code, then with it. */
+    suspend fun linkPassword(email: String, password: String, code: String = "") =
+        safe { api.link("password", buildMap { put("email", email); put("password", password); if (code.isNotBlank()) put("code", code) }) }
+
+    /** Signs out everywhere, then forgets the local tokens. */
+    suspend fun logoutAll() {
+        safe { api.logoutAll() }
+        Network.tokens(context).clear()
+    }
+
     /** Revokes this session on the server (and unregisters push), then forgets the tokens. */
     suspend fun logout() {
         if (BackendConfig.useBuiltinSqliteBackend) return
